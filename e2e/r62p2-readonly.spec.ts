@@ -7,6 +7,7 @@
  */
 import { expect, test, type Page, type Response } from '@playwright/test'
 import { installSyntheticSession, verifySyntheticSession } from './fixtures/mobile-session'
+import { paymentScenario, syntheticPayment } from './fixtures/r62p2-payment'
 
 test.use({ serviceWorkers: 'block' })
 
@@ -28,6 +29,18 @@ async function installReadOnlySession(page: Page, options: Parameters<typeof ins
     const req = route.request()
     const url = new URL(req.url())
     const method = req.method()
+    // The app requests a Google Fonts stylesheet. Keep acceptance offline and
+    // use system fonts; no font service is contacted.
+    if (url.origin === 'https://fonts.googleapis.com' && req.resourceType() === 'stylesheet' && method === 'GET') {
+      await route.fulfill({ contentType: 'text/css', body: '' })
+      return
+    }
+    const isMockApi = url.origin === 'http://127.0.0.1:9' && /^\/(auth|rest|storage)\/v1\//.test(url.pathname)
+    if (url.origin !== 'http://127.0.0.1:3000' && !isMockApi) {
+      blocked.push(`${method} unexpected origin ${url.origin}`)
+      await route.abort('blockedbyclient')
+      return
+    }
     const isRead = method === 'GET' || method === 'HEAD' || method === 'OPTIONS'
     // The existing admin navigation makes precisely this read-only RPC call.
     const isRoleRead = method === 'POST' && [
@@ -193,10 +206,19 @@ test('P2-A4-r1-N1: completed member authorization denies education records', asy
   expect(state.requests.filter(line => line.includes('/rest/v1/program_applications?'))).toEqual([])
 })
 
-test('P2-A5: new application shows approved PKR 500 Easypaisa details and QR, without submitting', async ({ page, baseURL }) => {
+test('P2-A5: payment instructions respect build-time verification, without submitting', async ({ page, baseURL }) => {
+  const scenario = paymentScenario()
   requireLocalOrigin(baseURL)
   await page.setViewportSize({ width: 390, height: 844 })
   await installReadOnlySession(page, { role: 'member', language: 'en', memberRecord: false })
+  let qrRequests = 0
+  // Never display or decode the repository's real beneficiary QR. This inert
+  // image verifies image loading/layout only, not banking or QR correctness.
+  await page.route('**/jas/membership-payment-qr.jpg', async route => {
+    expect(route.request().method()).toBe('GET')
+    qrRequests++
+    await route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="white"/><text x="10" y="80" font-size="12">SYNTHETIC - DO NOT PAY</text></svg>' })
+  })
   await page.goto('/register')
   await expect(page.locator('#fullName')).toBeVisible()
 
@@ -224,13 +246,22 @@ test('P2-A5: new application shows approved PKR 500 Easypaisa details and QR, wi
   await expect(page.locator('#membership-payment-title')).toContainText('Rs. 500')
   await expect(page.locator('#membership-payment-title')).toContainText('PKR')
   const paymentSection = page.locator('section[aria-labelledby="membership-payment-title"]')
-  await expect(paymentSection.getByText('Easypaisa', { exact: true })).toBeVisible()
-  await expect(paymentSection.getByText('Adil Sikandar', { exact: true })).toBeVisible()
-  await expect(paymentSection.getByText('03332911141', { exact: true })).toBeVisible()
-  await expect(paymentSection.getByText('PK41TMFB0000000055415311', { exact: true })).toBeVisible()
   const qr = page.locator('img[src="/jas/membership-payment-qr.jpg"]')
-  await expect(qr).toBeVisible()
-  await expect.poll(() => qr.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+  if (scenario === 'unverified') {
+    await expect(paymentSection.getByRole('alert')).toBeVisible()
+    await expect(paymentSection.locator('dl')).toHaveCount(0)
+    await expect(paymentSection.getByText(syntheticPayment.accountTitle, { exact: true })).toHaveCount(0)
+    await expect(qr).toHaveCount(0)
+    expect(qrRequests).toBe(0)
+  } else {
+    await expect(paymentSection.getByRole('alert')).toHaveCount(0)
+    await expect(paymentSection.locator('dd')).toHaveText([
+      syntheticPayment.network, syntheticPayment.accountTitle, syntheticPayment.accountNumber,
+    ])
+    await expect(qr).toBeVisible()
+    await expect.poll(() => qr.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+    expect(qrRequests).toBe(1)
+  }
   await expect(page.locator('#membership-receipt')).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   // No photo selection, file upload or submit click occurs in this test.

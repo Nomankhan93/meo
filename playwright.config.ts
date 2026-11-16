@@ -16,7 +16,8 @@ export default defineConfig({
     timeout: 120000,
   },
   projects: [
-    { name: 'desktop', testIgnore: ['**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts'], use: { ...devices['Desktop Chrome'] } },
+    // P2 uses its own two-build synthetic matrix: npm run test:e2e:r62p2.
+    { name: 'desktop', testIgnore: ['**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts', '**/r62p2-readonly.spec.ts'], use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', testMatch: ['**/public.spec.ts', '**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts'], use: { ...devices['Pixel 7'] } },
   ],
 })

@@ -31,6 +31,8 @@
     "email:templates:check": "node scripts/check-email-templates.mjs",
     "push:check": "node scripts/check-web-push.mjs",
     "test:e2e": "playwright test",
+    "test:e2e:r62p2": "node scripts/test-r62p2.mjs",
+    "test:e2e:all": "npm run test:e2e && npm run test:e2e:r62p2",
     "release:check": "npm run check && npm test && npm run build && node scripts/performance-report.mjs",
     "backup:storage": "node scripts/storage-backup.mjs backup",
     "backup:verify": "node scripts/storage-backup.mjs verify",
