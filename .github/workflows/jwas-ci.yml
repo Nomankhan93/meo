@@ -1,0 +1,71 @@
+name: JWAS CI
+
+# CI.1 is read-only: no deployment, Supabase credentials, or database access.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jwas-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality-and-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Secret-pattern scan
+        run: npm run scan:secrets
+      - name: Lockfile integrity
+        run: npm run lock:check
+      - name: TypeScript
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: R6.2 production-policy tests (synthetic config only)
+        run: node --test scripts/jwas-r62-production-gate.test.mjs
+      - name: Compile production build (no deployment)
+        run: npm run build
+
+  acceptance:
+    name: r62p2-synthetic-acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Playwright Chromium and OS dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run both isolated read-only payment scenarios (12 browser tests)
+        env:
+          E2E_BASE_URL: ''
+          R1_LOCAL_INTEGRATION: ''
+          E2E_ALLOW_MUTATIONS: ''
+        run: npm run test:e2e:r62p2
