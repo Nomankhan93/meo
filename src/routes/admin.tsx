@@ -157,14 +157,12 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "Pending applications",
     approvedMembers: "Approved members",
     cardsIssued: "Cards issued",
-    cleanerFlow: "Membership Summary",
-    navigationMoved: "Current member records",
-    navigationMovedDescription:
-      "Quick overview of total and rejected membership applications in the current admin records.",
-    total: "Total",
-    rejected: "Rejected",
     quickActions: "Quick actions",
     frequentTasks: "Frequent admin tasks",
+    activityEyebrow: "Audit trail",
+    recentActivity: "Recent admin activity",
+    noRecentActivity: "No recent activity to display.",
+    viewAuditLogs: "View all audit logs",
     actions: {
       reviewPending: {
         title: "Review pending members",
@@ -203,14 +201,12 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "زیر التواء درخواستیں",
     approvedMembers: "منظور شدہ ممبرز",
     cardsIssued: "جاری شدہ کارڈز",
-    cleanerFlow: "ممبرشپ خلاصہ",
-    navigationMoved: "موجودہ ممبر ریکارڈ",
-    navigationMovedDescription:
-      "موجودہ ایڈمن ریکارڈز میں کل اور رد شدہ ممبرشپ درخواستوں کا مختصر جائزہ۔",
-    total: "کل",
-    rejected: "رد شدہ",
     quickActions: "فوری ایکشنز",
     frequentTasks: "عام ایڈمن کام",
+    activityEyebrow: "آڈٹ ریکارڈ",
+    recentActivity: "حالیہ ایڈمن سرگرمی",
+    noRecentActivity: "ابھی کوئی حالیہ سرگرمی نہیں ہے۔",
+    viewAuditLogs: "تمام آڈٹ لاگز",
     actions: {
       reviewPending: {
         title: "زیر التواء ممبرز ریویو کریں",
@@ -248,14 +244,12 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "زير التوا درخواستون",
     approvedMembers: "منظور ٿيل ميمبر",
     cardsIssued: "جاري ٿيل ڪارڊ",
-    cleanerFlow: "ميمبرشپ خلاصو",
-    navigationMoved: "موجوده ميمبر رڪارڊ",
-    navigationMovedDescription:
-      "موجوده ايڊمن رڪارڊز ۾ ڪل ۽ رد ٿيل ميمبرشپ درخواستن جو مختصر جائزو.",
-    total: "ڪل",
-    rejected: "رد ٿيل",
     quickActions: "جلدي عمل",
     frequentTasks: "عام ايڊمن ڪم",
+    activityEyebrow: "آڊٽ رڪارڊ",
+    recentActivity: "تازي ايڊمن سرگرمي",
+    noRecentActivity: "اڃا ڪا تازي سرگرمي موجود ناهي.",
+    viewAuditLogs: "سڀ آڊٽ لاگز",
     actions: {
       reviewPending: {
         title: "زير التوا ميمبر ريَويو ڪريو",
@@ -316,7 +310,7 @@ function AdminPage() {
   const [exportingCsv, setExportingCsv] = useState(false);
   const [error, setError] = useState("");
   const [areaNotice, setAreaNotice] = useState("");
-  const [recentAuditLogs, setRecentAuditLogs] = useState<AuditLogRow[]>([]);
+  const [recentAuditLogs, setRecentAuditLogs] = useState<AuditLogRow[] | null>(null);
   const hasLoadedMembersRef = useRef(false);
   const latestAdminLoadRef = useRef(0);
   const adminCopy = useAdminDashboardCopy();
@@ -407,8 +401,8 @@ function AdminPage() {
         }
 
         const recentLogs = access.roles.includes("super_admin")
-          ? await fetchAuditLogs({ limit: 6 }).catch(() => [])
-          : [];
+          ? await fetchAuditLogs({ limit: 3 }).catch(() => null)
+          : null;
 
         if (isCurrent()) {
           setMembers(safeMembers);
@@ -807,11 +801,8 @@ function AdminPage() {
           roles={adminRoles}
           stats={stats}
           onReviewPending={() => setStatusFilter("pending")}
+          recentAuditLogs={adminRoles.includes("super_admin") ? recentAuditLogs : null}
         /> : null}
-
-        {recentAuditLogs.length > 0 ? (
-          <RecentAdminActivityCard rows={recentAuditLogs} />
-        ) : null}
 
         {areaNotice ? (
           <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-black text-emerald-800">
@@ -1138,6 +1129,7 @@ function AdminProgramShortcuts({
   roles,
   stats,
   onReviewPending,
+  recentAuditLogs,
 }: {
   roles: readonly AdminRoleName[];
   stats: {
@@ -1148,6 +1140,7 @@ function AdminProgramShortcuts({
     cards: number;
   };
   onReviewPending: () => void;
+  recentAuditLogs: AuditLogRow[] | null;
 }) {
   const { allowed: financeAllowed } = useFinanceAccess();
   const copy = useAdminDashboardCopy();
@@ -1219,7 +1212,7 @@ function AdminProgramShortcuts({
 
   return (
     <section className="admin-overview-section rounded-[2rem] bg-white/90 p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-5">
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]">
+      <div className={`grid gap-5 ${recentAuditLogs !== null ? "xl:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]" : ""}`}>
         <div className="admin-work-queue rounded-[1.5rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-white p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
@@ -1276,36 +1269,9 @@ function AdminProgramShortcuts({
           </div>
         </div>
 
-        <div className="admin-dashboard-note rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-500">
-            {localCopy.cleanerFlow}
-          </p>
-          <h3 className="mt-2 text-xl font-black text-slate-950">
-            {localCopy.navigationMoved}
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            {localCopy.navigationMovedDescription}
-          </p>
-
-          <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
-              <p className="text-xs font-black uppercase text-slate-500">
-                {localCopy.total}
-              </p>
-              <p className="mt-1 text-2xl font-black text-slate-950">
-                {stats.total}
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
-              <p className="text-xs font-black uppercase text-slate-500">
-                {localCopy.rejected}
-              </p>
-              <p className="mt-1 text-2xl font-black text-slate-950">
-                {stats.rejected}
-              </p>
-            </div>
-          </div>
-        </div>
+        {recentAuditLogs !== null ? (
+          <CompactRecentAdminActivityCard rows={recentAuditLogs} />
+        ) : null}
       </div>
 
       <div className="admin-quick-actions mt-5">
@@ -1498,64 +1464,55 @@ function MobileMemberCard({
   );
 }
 
-function RecentAdminActivityCard({ rows }: { rows: AuditLogRow[] }) {
-  return (
-    <section className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-slate-700 ring-1 ring-slate-200">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Audit trail
-          </div>
-          <h2 className="mt-3 text-lg font-black text-slate-950">
-            Recent admin activity
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-slate-500">
-            Latest sensitive actions recorded for JWAS production review.
-          </p>
-        </div>
+function CompactRecentAdminActivityCard({ rows }: { rows: AuditLogRow[] }) {
+  const { language } = useI18n();
+  const copy = adminDashboardDedupeCopy[language];
+  const preview = rows.slice(0, 3);
 
+  return (
+    <section
+      aria-labelledby="admin-recent-activity-title"
+      className="min-w-0 rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4 sm:p-5"
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
+            {copy.activityEyebrow}
+          </p>
+          <h3 id="admin-recent-activity-title" className="mt-2 text-lg font-black text-slate-950">
+            {copy.recentActivity}
+          </h3>
+        </div>
         <Link
           to="/admin/audit-logs"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-700 no-underline shadow-sm transition hover:bg-slate-50"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1 self-start rounded-lg px-2 text-sm font-bold text-emerald-800 no-underline hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
         >
-          View full audit log
-          <ArrowRight className="h-4 w-4" />
+          {copy.viewAuditLogs}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="mt-4 grid gap-2">
-        {rows.map((row) => (
-          <div
-            key={row.id}
-            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3"
-          >
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide ring-1 ${getAuditActionClass(row.action)}`}
-                  >
-                    {row.action_label || row.action}
-                  </span>
-                  <span className="text-xs font-black uppercase tracking-wide text-slate-400">
-                    {getAuditModuleLabel(row.module_key)}
-                  </span>
-                </div>
-                <p className="mt-2 truncate text-sm font-black text-slate-900">
-                  {row.record_label || row.entity_table}
-                </p>
-                <p className="mt-1 text-xs font-semibold text-slate-500">
-                  {row.actor_email || "System/server action"}
-                </p>
+      {preview.length > 0 ? (
+        <ol className="mt-3 space-y-2" aria-label={copy.recentActivity}>
+          {preview.map((row) => (
+            <li key={row.id} className="min-w-0 rounded-xl bg-white px-3 py-2 ring-1 ring-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className={`inline-flex max-w-full items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${getAuditActionClass(row.action)}`}>
+                  {row.action_label || row.action}
+                </span>
+                <time dateTime={row.created_at} className="text-xs font-medium text-slate-500">
+                  {formatAuditDate(row.created_at)}
+                </time>
               </div>
-              <time className="shrink-0 text-xs font-bold text-slate-400">
-                {formatAuditDate(row.created_at)}
-              </time>
-            </div>
-          </div>
-        ))}
-      </div>
+              <p dir="auto" className="mt-1 truncate text-sm font-semibold text-slate-900">
+                {row.record_label || getAuditModuleLabel(row.module_key)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-3 text-sm text-slate-600">{copy.noRecentActivity}</p>
+      )}
     </section>
   );
 }
