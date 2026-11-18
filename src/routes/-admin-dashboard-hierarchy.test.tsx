@@ -121,6 +121,14 @@ it('shows an empty activity state with an audit link for super admins, without d
   expect(screen.queryByText('Current member records')).toBeNull()
 })
 
+it('hides activity preview rather than showing a false empty history when the audit request fails', async () => {
+  state.auditFetch.mockRejectedValue(new Error('Audit service unavailable'))
+  await mount()
+  expect(state.auditFetch).toHaveBeenCalledWith({ limit: 3 })
+  expect(screen.queryByRole('region', { name: 'Recent admin activity' })).toBeNull()
+  expect(screen.queryByText('No recent activity to display.')).toBeNull()
+})
+
 it('does not fetch or render audit activity for non-super-admin roles', async () => {
   state.role = 'admin'
   await mount()
