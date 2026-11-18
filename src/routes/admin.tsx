@@ -157,12 +157,6 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "Pending applications",
     approvedMembers: "Approved members",
     cardsIssued: "Cards issued",
-    cleanerFlow: "Membership Summary",
-    navigationMoved: "Current member records",
-    navigationMovedDescription:
-      "Quick overview of total and rejected membership applications in the current admin records.",
-    total: "Total",
-    rejected: "Rejected",
     quickActions: "Quick actions",
     frequentTasks: "Frequent admin tasks",
     activityEyebrow: "Audit trail",
@@ -207,12 +201,6 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "زیر التواء درخواستیں",
     approvedMembers: "منظور شدہ ممبرز",
     cardsIssued: "جاری شدہ کارڈز",
-    cleanerFlow: "ممبرشپ خلاصہ",
-    navigationMoved: "موجودہ ممبر ریکارڈ",
-    navigationMovedDescription:
-      "موجودہ ایڈمن ریکارڈز میں کل اور رد شدہ ممبرشپ درخواستوں کا مختصر جائزہ۔",
-    total: "کل",
-    rejected: "رد شدہ",
     quickActions: "فوری ایکشنز",
     frequentTasks: "عام ایڈمن کام",
     activityEyebrow: "آڈٹ ریکارڈ",
@@ -256,12 +244,6 @@ const adminDashboardDedupeCopy = {
     pendingApplications: "زير التوا درخواستون",
     approvedMembers: "منظور ٿيل ميمبر",
     cardsIssued: "جاري ٿيل ڪارڊ",
-    cleanerFlow: "ميمبرشپ خلاصو",
-    navigationMoved: "موجوده ميمبر رڪارڊ",
-    navigationMovedDescription:
-      "موجوده ايڊمن رڪارڊز ۾ ڪل ۽ رد ٿيل ميمبرشپ درخواستن جو مختصر جائزو.",
-    total: "ڪل",
-    rejected: "رد ٿيل",
     quickActions: "جلدي عمل",
     frequentTasks: "عام ايڊمن ڪم",
     activityEyebrow: "آڊٽ رڪارڊ",
@@ -328,7 +310,7 @@ function AdminPage() {
   const [exportingCsv, setExportingCsv] = useState(false);
   const [error, setError] = useState("");
   const [areaNotice, setAreaNotice] = useState("");
-  const [recentAuditLogs, setRecentAuditLogs] = useState<AuditLogRow[]>([]);
+  const [recentAuditLogs, setRecentAuditLogs] = useState<AuditLogRow[] | null>(null);
   const hasLoadedMembersRef = useRef(false);
   const latestAdminLoadRef = useRef(0);
   const adminCopy = useAdminDashboardCopy();
@@ -419,8 +401,8 @@ function AdminPage() {
         }
 
         const recentLogs = access.roles.includes("super_admin")
-          ? await fetchAuditLogs({ limit: 3 }).catch(() => [])
-          : [];
+          ? await fetchAuditLogs({ limit: 3 }).catch(() => null)
+          : null;
 
         if (isCurrent()) {
           setMembers(safeMembers);
