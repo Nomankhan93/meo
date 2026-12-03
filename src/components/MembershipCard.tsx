@@ -1,12 +1,16 @@
-import { CalendarDays, Droplet, IdCard } from 'lucide-react'
 import { BRAND } from '../lib/branding'
-import type { CSSProperties, ReactNode } from 'react'
-import { getMemberDesignationTitle, type MemberCardDesignation } from '../lib/member-card-designation'
+import type { ReactNode } from 'react'
+import {
+  getMemberDesignationTitle,
+  type MemberCardDesignation,
+} from '../lib/member-card-designation'
+
 import { buildMemberCardIssueLabel } from '../lib/member-card-config'
 
 export const CARD_WIDTH = 1280
 export const CARD_HEIGHT = 807
 export const membershipPngOptions = { width: CARD_WIDTH, height: CARD_HEIGHT, pixelRatio: 3 } as const
+
 export type CardSide = 'front' | 'back'
 
 export type MembershipCardMember = {
@@ -46,159 +50,563 @@ type MembershipCardProps = {
   verifyUrl: string
 }
 
-const FOREST = '#07381c'
-const TEAL = '#267248'
-const MUTED = '#435849'
-const LINE = '#c5dacb'
 const SIGNATURE_PATH = '/jas/signature.png'
 const liveCheck = 'Scan to confirm current membership status.'
-const labelStyle: CSSProperties = { margin: 0, color: MUTED, fontSize: 22, fontWeight: 700, letterSpacing: .4, lineHeight: 1.12, textTransform: 'uppercase' }
+function memberStatus(status: MembershipCardMember['status']) {
+  return { approved: 'Approved member', pending: 'Pending review', rejected: 'Not approved' }[status]
+}
 
-export function MembershipCard({ side, member, photoUrl, logoUrl, qrUrl, verifyUrl }: MembershipCardProps) {
+export function MembershipCard({
+  side,
+  member,
+  photoUrl,
+  logoUrl,
+  flagUrl,
+  qrUrl,
+  verifyUrl,
+}: MembershipCardProps) {
   return (
     <article
-      dir="ltr"
-      lang="en"
-      aria-label={`${member.full_name} membership card, ${side}`}
-      data-card-design="green-crescent-v1-r2.1"
-      style={{ width: CARD_WIDTH, minWidth: CARD_WIDTH, height: CARD_HEIGHT, flexShrink: 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: 24, border: `1px solid ${LINE}`, background: `white url(/jas/card-r2-${side}-art.webp) center / 100% 100% no-repeat`, color: FOREST, fontFamily: 'Arial, "Segoe UI", sans-serif', lineHeight: 1.4, textAlign: 'left', colorScheme: 'light' }}
+      dir="ltr" lang="en" aria-label={`${member.full_name} membership card, ${side}`}
+      data-card-design="jwas-jas-direct-v1.1" data-card-side={side}
+      className="relative isolate flex shrink-0 flex-col overflow-hidden rounded-[2rem] border border-yellow-500/40 bg-white text-slate-950 shadow-2xl ring-1 ring-emerald-950/10"
+      style={{
+        width: `${CARD_WIDTH}px`,
+        minWidth: `${CARD_WIDTH}px`,
+        height: `${CARD_HEIGHT}px`,
+        fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+        textAlign: 'left', colorScheme: 'light',
+      }}
     >
       {side === 'front' ? (
-        <CardFront member={member} logoUrl={logoUrl} photoUrl={photoUrl} qrUrl={qrUrl} verifyUrl={verifyUrl} />
+        <CardFront
+          member={member}
+          photoUrl={photoUrl}
+          logoUrl={logoUrl}
+          flagUrl={flagUrl}
+          qrUrl={qrUrl}
+          verifyUrl={verifyUrl}
+        />
       ) : (
-        <>
-          <header aria-label="Cardholder information" style={{ height: 92, flexShrink: 0 }} />
-          <CardBack member={member} qrUrl={qrUrl} verifyUrl={verifyUrl} />
-          <footer aria-label={BRAND.name.toUpperCase() + ' — ' + BRAND.tagline} style={{ height: 101, flexShrink: 0 }} />
-        </>
+        <CardBack
+          member={member}
+          logoUrl={logoUrl}
+          flagUrl={flagUrl}
+          qrUrl={qrUrl}
+          verifyUrl={verifyUrl}
+        />
       )}
     </article>
   )
 }
 
-function memberStatus(status: MembershipCardMember['status']) {
-  return { approved: 'Approved member', pending: 'Pending review', rejected: 'Not approved' }[status]
-}
+function CardFront({
+  member,
+  photoUrl,
+  logoUrl,
+  flagUrl,
+  qrUrl,
+  verifyUrl,
+}: Omit<MembershipCardProps, 'side'>) {
+  const profession = member.profession || 'Not provided'
+  const designationTitle = getMemberDesignationTitle(member.activeDesignation)
 
-function CardFront({ member, logoUrl, photoUrl, qrUrl, verifyUrl }: Omit<MembershipCardProps, 'side' | 'flagUrl'>) {
   return (
     <>
-      <header aria-label={BRAND.name.toUpperCase() + ' — ' + BRAND.tagline} style={{ height: 231, flexShrink: 0 }}>
-        <div style={{ margin: '14px 0 0 105px', width: 204, height: 204, background: FOREST, borderRadius: '50%', display: 'grid', placeItems: 'center', color: 'white' }}>
-          {logoUrl ? <img src={logoUrl} alt="Jatt Welfare Alliance Sindh logo" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'contain' }} /> : BRAND.shortName}
+      <CardHeader
+        logoUrl={logoUrl}
+        label="Digital Member ID"
+        title={BRAND.name.toUpperCase()}
+        subtitle="Official membership card"
+        badge={memberStatus(member.status)}
+      />
+
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
+        <SoftBackground logoUrl={logoUrl} flagUrl={flagUrl} />
+
+        <div className="relative grid h-full grid-cols-[270px_minmax(0,1fr)_230px] gap-8 p-8">
+          <section data-card-panel="identity" className="min-w-0 space-y-4">
+            <div className="rounded-[2.2rem] bg-gradient-to-br from-yellow-400 via-yellow-300 to-amber-500 p-[5px] shadow-xl">
+              {photoUrl ? (
+                <img
+                  src={photoUrl}
+                  alt={`${member.full_name} profile photo`}
+                  className="h-[250px] w-[250px] rounded-[1.9rem] border-4 border-white object-cover object-top"
+                  draggable={false}
+                />
+              ) : (
+                <div className="flex h-[250px] w-[250px] items-center justify-center rounded-[1.9rem] border-4 border-white bg-slate-100 text-[16px] font-bold text-slate-500">
+                  Photo unavailable
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-[1.5rem] border border-yellow-400 bg-slate-950 px-5 py-4 text-center shadow-lg">
+              <p className="text-[13px] font-black uppercase tracking-[0.22em] text-yellow-300">
+                Member No
+              </p>
+              <p className="mt-2 break-all text-[22px] font-black leading-tight text-white">
+                {member.member_no || 'Not issued'}
+              </p>
+            </div>
+
+            {designationTitle ? (
+              <div className="rounded-[1.1rem] border border-emerald-200 bg-emerald-50/95 px-4 py-3 text-center shadow-sm">
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-700">
+                  Designation
+                </p>
+                <p className="mt-1 break-words text-[18px] font-black leading-tight text-slate-950">
+                  {designationTitle}
+                </p>
+              </div>
+            ) : null}
+          </section>
+
+          <section data-card-panel="front-record" className="min-w-0 flex flex-col justify-between">
+            <div>
+              <p className="text-[16px] font-black uppercase tracking-[0.18em] text-slate-500">
+                Member Name
+              </p>
+              <h3 className="mt-2 break-words font-black leading-[1.04] tracking-tight text-slate-950"
+                style={{ fontSize: member.full_name.length > 32 ? 36 : 46 }}>
+                {member.full_name}
+              </h3>
+
+              <div className="mt-5 h-[3px] w-28 rounded-full bg-gradient-to-r from-slate-950 via-yellow-500 to-yellow-300" />
+            </div>
+
+            <div data-card-fields="front" className="grid grid-cols-2 gap-x-12"
+              style={{ flexShrink: 0, gridTemplateRows: 'repeat(3, minmax(76px, auto))', rowGap: 12 }}>
+              <Info label="Father Name" value={member.father_name} />
+              <Info label="District" value={member.district} />
+              <Info label="Taluka" value={member.taluka || 'Not provided'} />
+              <Info label="Profession" value={profession} />
+              <Info
+                label="Approved Date"
+                value={member.status === 'approved' ? formatDate(member.approved_at) : 'Not approved'}
+              />
+              <Info label="Status" value={memberStatus(member.status)} />
+            </div>
+
+            <div className="rounded-[1.4rem] border border-slate-200 bg-white/90 px-5 py-4 shadow-sm">
+              <p className="text-[13px] font-black uppercase tracking-[0.18em] text-slate-500">
+                Verification Notice
+              </p>
+              <p className="mt-2 text-[15px] font-semibold leading-6 text-slate-700">
+                This card is valid only when the QR verification page confirms
+                the current membership status.
+              </p>
+            </div>
+          </section>
+
+          <QrPanel
+            qrUrl={qrUrl}
+            verifyUrl={verifyUrl}
+          />
         </div>
-      </header>
-      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '262px minmax(0,1fr) 250px', gap: 36, gridTemplateRows: 'minmax(0,1fr)', padding: '8px 36px 14px', minHeight: 0 }}>
-        <section>
-          <div style={{ height: 256, border: '3px solid white', boxShadow: '0 1px 4px #809287', background: '#eff4ef', borderRadius: 25, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-            {photoUrl ? <img src={photoUrl} alt={member.full_name + ' profile photo'} style={{ width: '100%', height: 256, objectFit: 'cover', objectPosition: 'center top' }} /> : 'Photo unavailable'}
-          </div>
-          <p style={{ background: { approved: FOREST, pending: '#734b08', rejected: '#802739' }[member.status], color: 'white', margin: '13px 0 10px', padding: 7, borderRadius: 8, textAlign: 'center', fontWeight: 700, fontSize: 21 }}>{memberStatus(member.status)}</p>
-          <Field label="Designation" value={getMemberDesignationTitle(member.activeDesignation) || 'Member'} />
-        </section>
-        <section>
-          <p style={labelStyle}>Member name</p>
-          <h3 style={{ fontWeight: 800, margin: '4px 0 12px', overflowWrap: 'anywhere', fontSize: Math.min(56, Math.max(28, 1000 / Math.max(1, member.full_name.length) + 10)), lineHeight: 1.1 }}>{member.full_name}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '22px 30px', backgroundImage: 'linear-gradient(#73a96d,#73a96d)', backgroundSize: '2px calc(100% - 24px)', backgroundPosition: 'center bottom', backgroundRepeat: 'no-repeat', borderTop: '2px solid #95b798', paddingTop: 14 }}>
-            <Field label="Father name" value={member.father_name} /><Field label="District" value={member.district} />
-            <Field label="Taluka" value={member.taluka} /><Field label="Profession" value={member.profession} />
-          </div>
-        </section>
-        <aside style={{ alignSelf: 'end', textAlign: 'center', overflowWrap: 'anywhere', fontSize: 18, lineHeight: 1.18 }}>
-          <div title={liveCheck} aria-label={displayVerifyUrl(verifyUrl)}><QrBlock qrUrl={qrUrl} size={232} /></div>
-        </aside>
       </div>
-      <footer style={{ display: 'grid', gridTemplateColumns: '1.35fr 1.08fr 1fr', alignItems: 'center', height: 126, flexShrink: 0, boxSizing: 'border-box', padding: '12px 25px', background: FOREST, borderRadius: 24, color: 'white' }}>
-        {[
-          { Icon: IdCard, label: 'Membership number', value: member.member_no || 'Not issued' },
-          { Icon: CalendarDays, label: 'Approved on', value: member.status === 'approved' ? formatDate(member.approved_at) : 'Not approved' },
-          { Icon: Droplet, label: 'Blood group', value: member.blood_group || 'Not provided' },
-        ].map(({ Icon, label, value }, index) => (
-          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 18, paddingLeft: 18, borderLeft: index ? '3px solid #72a849' : undefined }}>
-            <Icon size={50} aria-hidden="true" />
-            <div><div style={{ fontSize: 22, fontWeight: 700, textTransform: 'uppercase' }}>{label}</div><strong style={{ fontSize: 34 }}>{value}</strong></div>
-          </div>
-        ))}
-      </footer>
+
+      <CardFooter>
+        This card is digitally generated by Jatt Welfare Alliance Sindh. QR verification
+        confirms the current membership record.
+      </CardFooter>
     </>
   )
 }
 
-function CardBack({ member, qrUrl, verifyUrl }: Pick<MembershipCardProps, 'member' | 'qrUrl' | 'verifyUrl'>) {
-  const designation = getMemberDesignationTitle(member.activeDesignation) || 'Member'
+function CardBack({
+  member,
+  logoUrl,
+  flagUrl,
+  qrUrl,
+  verifyUrl,
+}: Omit<MembershipCardProps, 'side' | 'photoUrl'>) {
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateRows: 'minmax(0,1fr)', gridTemplateColumns: '290px minmax(0,1fr)', gap: 24, padding: '12px 30px 16px', color: '#15263c' }}>
-      <div data-card-back-details style={{ paddingRight: 160, paddingBottom: 34, gridColumn: 2, gridRow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 6, minWidth: 0 }}>
-        <Panel title="Residential address">
-          <p style={{ margin: '4px 0', fontSize: fitSize(member.address || '', 30, 22, 78), fontWeight: 700, lineHeight: 1.12, overflowWrap: 'anywhere' }}>{member.address || 'Not provided'}</p>
-          <p style={{ margin: 0, fontSize: 22 }}>{[member.taluka, member.district].filter(Boolean).join(', ')}</p>
-        </Panel>
-        <Panel title="Emergency contact">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr 1fr', gap: 12, alignItems: 'start', fontSize: 26, lineHeight: 1.15, overflowWrap: 'anywhere' }}>
-            <strong>{member.emergency_contact_name || 'Not provided'}</strong>
-            <span style={{ borderLeft: `2px solid ${LINE}`, paddingLeft: 14 }}>Relation: {member.emergency_contact_relation || 'Not provided'}</span>
-            <strong style={{ color: '#087c7b', borderLeft: `2px solid ${LINE}`, paddingLeft: 14 }}>{formatMobile(member.emergency_contact_mobile)}</strong>
-          </div>
-        </Panel>
-        <Panel title="Personal record">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.42fr 1.2fr 1fr .7fr', gap: '9px 12px', marginTop: 12 }}>
-            <Field small label="CNIC" value={formatCnic(member.cnic)} />
-            <Field small label="Mobile" value={formatMobile(member.mobile)} />
-            <Field small label="Date of birth" value={formatDate(member.date_of_birth)} />
-            <Field small label="Gender" value={member.gender} />
-            <Field small label="Education" value={member.education} />
-            <Field small label="Blood group" value={member.blood_group} />
-            <div style={{ gridColumn: 'span 2', minWidth: 0 }}><Field small label="Designation" value={designation} /></div>
-          </div>
-        </Panel>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 0, minHeight: 0 }}>
-          <Panel title="Cardholder guidance">
-            <ul style={{ margin: '3px 0 0', paddingLeft: 23, fontSize: 21, color: MUTED, lineHeight: 1.16, listStyle: 'disc' }}>
-              <li>This card remains the property of Jatt Welfare Alliance Sindh.</li>
-              <li>Misuse, alteration or transfer is prohibited.</li>
-              <li>Match the name, member number and approval status with the live verification record.</li>
-            </ul>
-          </Panel>
+    <>
+      <CardHeader
+        logoUrl={logoUrl}
+        label={BRAND.name.toUpperCase()}
+        title="CARDHOLDER DETAILS"
+        subtitle="Address, emergency contact, verification and issuing authority"
+        badge={memberStatus(member.status)}
+      />
 
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
+        <SoftBackground logoUrl={logoUrl} flagUrl={flagUrl} />
+
+        <div className="relative grid h-full min-h-0 grid-cols-[minmax(0,1fr)_260px] gap-4 p-5">
+          <section className="grid h-full min-h-0 grid-cols-2 grid-rows-[1fr_1.1fr_1.25fr] gap-3.5">
+            <BackPanel title="Residential Address" tone="gold">
+              <p className="break-words text-[14px] font-black leading-snug text-slate-950">
+                {member.address || 'Full street address not provided.'}
+              </p>
+              <p className="mt-1.5 break-words text-[12.5px] font-bold text-slate-800">
+                {member.taluka || 'Taluka not provided'}, {member.district}
+              </p>
+            </BackPanel>
+
+            <BackPanel title="Emergency Contact">
+              {member.emergency_contact_name || member.emergency_contact_mobile ? (
+                <div className="space-y-1">
+                  <p className="break-words text-[14px] font-black text-slate-950">
+                    {member.emergency_contact_name || 'Name not provided'}
+                  </p>
+                  <p className="text-[12px] font-bold text-slate-700">
+                    <span className="mr-1 text-[10px] font-black uppercase tracking-wider text-slate-500">Relation:</span>
+                    {member.emergency_contact_relation || 'N/A'}
+                  </p>
+                  <p className="text-[14px] font-black text-slate-950">
+                    {formatMobile(member.emergency_contact_mobile)}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-[13px] font-bold text-slate-500">Not provided.</p>
+              )}
+            </BackPanel>
+
+            <BackPanel title="Member Information">
+              <div className="grid w-full grid-cols-3 gap-x-3 gap-y-1.5">
+                <MiniInfo label="DOB" value={formatDate(member.date_of_birth)} />
+                <MiniInfo label="Gender" value={member.gender || 'N/A'} />
+                <MiniInfo label="Blood" value={member.blood_group || 'N/A'} />
+                <MiniInfo label="Education" value={member.education || 'N/A'} />
+                <MiniInfo
+                  label="Designation"
+                  value={getMemberDesignationTitle(member.activeDesignation) || 'Member'}
+                />
+                <MiniInfo label="CNIC" value={formatCnic(member.cnic)} />
+                <MiniInfo label="Mobile" value={formatMobile(member.mobile)} />
+              </div>
+            </BackPanel>
+
+            <BackPanel title="Verification Instructions">
+              <p className="text-[12px] font-semibold leading-relaxed text-slate-700">
+                Scan the QR code or visit the verification URL. Match verified name, member number, district and approval status before accepting this card as valid.
+              </p>
+            </BackPanel>
+
+            <BackPanel title="Terms and Conditions">
+              <ul className="list-disc space-y-1 pl-3.5 text-[11.5px] font-semibold leading-tight text-slate-700">
+                <li>This card remains property of Jatt Welfare Alliance Sindh.</li>
+                <li>Misuse, alteration or transfer is strictly prohibited.</li>
+                <li>Validity depends on live QR verification status.</li>
+              </ul>
+            </BackPanel>
+
+            <BackPanel
+              title="Issuing Authority"
+              tone="dark"
+              contentClassName="flex flex-1 flex-col justify-between"
+            >
+              <div className="flex h-[75px] items-center overflow-hidden rounded-xl bg-white/80 px-2 ring-1 ring-slate-200">
+                <img
+                  src={SIGNATURE_PATH}
+                  alt="Chairman signature"
+                  className="h-[70px] w-full object-contain object-left brightness-75 contrast-150 saturate-0"
+                  draggable={false}
+                />
+              </div>
+
+              <div>
+                <div className="h-[1.5px] w-full bg-slate-400" />
+                <p className="mt-1 text-[15px] font-black leading-none text-slate-950">
+                  Chairman Signature
+                </p>
+                <p className="mt-0.5 text-[11px] font-black uppercase tracking-[0.08em] text-slate-600">
+                  CHAIRMAN
+                </p>
+              </div>
+            </BackPanel>
+          </section>
+
+          <aside data-card-panel="back-verification" className="flex h-full min-h-0 flex-col justify-between gap-2.5 rounded-[1.25rem] border border-slate-200 bg-white/95 p-3.5 shadow-md">
+            <div className="rounded-xl border border-yellow-400 bg-slate-950 px-3 py-2.5 text-center shadow-sm">
+              <p className="text-[10.5px] font-black uppercase tracking-[0.16em] text-yellow-300">
+                Issue number / version
+              </p>
+              <p className="mt-0.5 break-all text-[15px] font-black text-white">
+                {buildMemberCardIssueLabel(member.member_no)}
+              </p>
+            </div>
+
+            <div data-card-qr-box="back" className="rounded-xl bg-white p-2 text-center shadow-sm ring-1 ring-slate-200"
+              style={{ flexShrink: 0, paddingBottom: 14 }}>
+              {qrUrl ? (
+                <img
+                  src={qrUrl}
+                  alt="Membership verification QR code"
+                  className="mx-auto h-[160px] w-[160px] bg-white p-1"
+                  draggable={false}
+                />
+              ) : (
+                <div className="mx-auto flex h-[160px] w-[160px] items-center justify-center rounded-lg bg-slate-100 text-[12px] font-bold text-slate-500 ring-1 ring-slate-200">
+                  QR unavailable
+                </div>
+              )}
+
+              <p data-card-qr-caption className="text-center text-[11px] font-black uppercase tracking-[0.16em] text-slate-500"
+                style={{ whiteSpace: 'nowrap', lineHeight: '16px', marginTop: 8 }}>
+                Scan to verify
+              </p>
+              <p data-card-qr-guidance className="text-[10px] font-semibold text-slate-600"
+                style={{ width: '100%', minHeight: '28px', lineHeight: '14px', marginTop: 6 }}>{liveCheck}</p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+              <p className="text-[10px] font-black uppercase tracking-wide text-slate-500">
+                Verification URL
+              </p>
+              <p className="mt-0.5 text-[10.5px] font-bold leading-tight text-slate-900 break-words [overflow-wrap:anywhere]">
+                {displayVerifyUrl(verifyUrl) || 'Verification link unavailable'}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-yellow-300 bg-yellow-50/80 p-2.5">
+              <p className="text-[10px] font-black uppercase tracking-wide text-yellow-800">
+                Organization
+              </p>
+              <p className="mt-0.5 text-[13px] font-black leading-tight text-slate-950">
+                Jatt Welfare Alliance Sindh
+              </p>
+              <p className="text-[10.5px] font-semibold text-slate-600">
+                Sindh, Pakistan
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
-      <aside aria-label={memberStatus(member.status)} style={{ gridColumn: 1, gridRow: 1, paddingRight: 22, borderRight: '4px solid #196632', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
-        <div style={{ alignSelf: 'center', border: '3px solid #c5e3ce', borderRadius: 24, overflow: 'hidden' }}>
-          <QrBlock qrUrl={qrUrl} size={218} />
-        </div>
-        <strong title={liveCheck} style={{ textAlign: 'center', background: '#d3efda', borderRadius: 16, padding: 7, fontSize: 23, lineHeight: 1.12 }}>Scan to verify membership</strong>
-        <div><p style={{ ...labelStyle, fontSize: 17 }}>Issue number / version</p><strong style={{ fontSize: 22 }}>{buildMemberCardIssueLabel(member.member_no)}</strong></div>
-        <div><p style={labelStyle}>Verification URL</p><p style={{ margin: '4px 0', fontSize: 17, overflowWrap: 'anywhere' }}>{displayVerifyUrl(verifyUrl)}</p></div>
-        <div style={{ textAlign: 'center', fontWeight: 700, color: '#111' }}>
-          <img src={SIGNATURE_PATH} alt="Chairman signature" style={{ display: 'block', width: '100%', height: 64, objectFit: 'contain' }} />
-          <div style={{ fontSize: 23 }}>Chairman Signature</div><div style={{ fontSize: 16 }}>CHAIRMAN</div>
-        </div>
-      </aside>
-    </div>
+
+      <CardFooter>
+        This card is valid only when the QR verification page confirms the membership as approved and active.
+      </CardFooter>
+    </>
   )
 }
 
-function QrBlock({ qrUrl, size }: { qrUrl: string | null; size: number }) {
+function CardHeader({
+  logoUrl,
+  label,
+  title,
+  subtitle,
+  badge,
+}: {
+  logoUrl: string | null
+  label: string
+  title: string
+  subtitle: string
+  badge: string
+}) {
   return (
-    <div style={{ width: size, height: size, padding: 0, boxSizing: 'border-box', background: '#ffffff', marginInline: 'auto', flexShrink: 0 }}>
-      {qrUrl
-        ? <img src={qrUrl} alt="Membership verification QR code" draggable={false} style={{ width: size, height: size, maxWidth: 'none', objectFit: 'contain', display: 'block' }} />
-        : <div style={{ width: size, height: size, display: 'grid', placeItems: 'center', color: MUTED, fontSize: 13, textAlign: 'center', background: '#f4f7fb' }}>QR unavailable</div>}
+    <header className="relative h-[160px] shrink-0 overflow-hidden bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 px-8 py-5 text-white">
+      <div className="absolute right-0 top-0 h-48 w-48 rounded-bl-full bg-yellow-300/15" />
+      <div className="absolute bottom-0 left-0 h-32 w-32 rounded-tr-full bg-white/8" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(250,204,21,0.20),transparent_34%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[4px] bg-gradient-to-r from-yellow-500 via-yellow-300 to-amber-600" />
+
+      <div className="relative flex items-center justify-between gap-6">
+        <div className="flex min-w-0 items-center gap-4">
+          <LogoMark logoUrl={logoUrl} />
+
+          <div className="min-w-0 max-w-[830px]">
+            <p className="text-[12px] font-black uppercase tracking-[0.3em] text-yellow-300">
+              {label}
+            </p>
+
+            <h2 className="mt-1.5 whitespace-nowrap font-black uppercase leading-none tracking-tight text-white"
+              style={{ fontSize: title.length > 25 ? 36 : 48 }}>
+              {title}
+            </h2>
+
+            <p className="mt-2 text-[14px] font-semibold text-emerald-50">
+              {subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="shrink-0 min-w-[150px] whitespace-nowrap rounded-xl border border-yellow-300/80 bg-yellow-400/90 px-5 py-2.5 text-center text-[13px] font-black uppercase tracking-wider text-slate-950 shadow-md backdrop-blur-sm">
+          {badge}
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function LogoMark({ logoUrl }: { logoUrl: string | null }) {
+  return logoUrl ? (
+    <img
+      src={logoUrl}
+      alt="Jatt Welfare Alliance Sindh logo"
+      className="h-20 w-20 rounded-full border-2 border-yellow-400 bg-white object-cover object-top shadow-xl"
+      draggable={false}
+    />
+  ) : (
+    <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-yellow-400 bg-slate-950 text-lg font-black text-yellow-300 shadow-xl">
+      JWAS
     </div>
   )
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return <section style={{ minWidth: 0, borderTop: `2px solid ${LINE}`, paddingTop: 5 }}><h3 style={{ ...labelStyle, color: TEAL }}>{title}</h3>{children}</section>
+function SoftBackground({
+  logoUrl,
+  flagUrl,
+}: {
+  logoUrl: string | null
+  flagUrl: string | null
+}) {
+  return (
+    <>
+      {flagUrl ? (
+        <>
+          <img
+            src={flagUrl}
+            alt=""
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.09] mix-blend-multiply"
+            draggable={false}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-white/[0.80]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/[0.94] via-white/[0.84] to-white/[0.74]" />
+        </>
+      ) : null}
+
+      {logoUrl ? (
+        <img
+          src={logoUrl}
+          alt=""
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover opacity-[0.04]"
+          draggable={false}
+        />
+      ) : null}
+    </>
+  )
 }
 
-function Field({ label, value, small = false }: { label: string; value: string | null | undefined; small?: boolean }) {
-  const text = value?.trim() || 'Not provided'
-  return <div style={{ minWidth: 0 }}><p style={{ ...labelStyle, fontSize: small ? 21 : 23 }}>{label}</p><p style={{ margin: '4px 0 0', fontSize: fitSize(text, small ? 28 : 33, small ? 22 : 24, 21), fontWeight: 700, lineHeight: 1.12, overflowWrap: 'anywhere' }}>{text}</p></div>
+function Info({ label, value }: { label: string; value: string }) {
+  return (
+    <div data-card-field={label} className="min-w-0">
+      <p data-card-field-label className="text-[13px] font-black uppercase tracking-[0.16em] text-slate-500"
+        style={{ lineHeight: '17px' }}>
+        {label}
+      </p>
+      <p data-card-field-value className="break-words text-[21px] font-black text-slate-950"
+        style={{ marginTop: 6, lineHeight: '26px' }}>
+        {value}
+      </p>
+    </div>
+  )
 }
 
-function fitSize(value: string, preferred: number, minimum: number, threshold: number) {
-  return Math.max(minimum, preferred - Math.max(0, value.length - threshold) * .4)
+function MiniInfo({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-[9.5px] font-black uppercase tracking-wider text-emerald-800">
+        {label}
+      </p>
+      <p
+        className="mt-0.5 break-words [overflow-wrap:anywhere] text-[12.5px] font-black leading-tight text-slate-950"
+        title={value}
+      >
+        {value}
+      </p>
+    </div>
+  )
+}
+
+function BackPanel({
+  title,
+  children,
+  tone = 'light',
+  contentClassName = '',
+}: {
+  title: string
+  children: ReactNode
+  tone?: 'light' | 'gold' | 'dark'
+  contentClassName?: string
+}) {
+  const toneClass =
+    tone === 'gold'
+      ? 'border-amber-300/80 bg-amber-50/60'
+      : tone === 'dark'
+        ? 'border-slate-300 bg-slate-50/80'
+        : 'border-slate-200 bg-white/90'
+
+  return (
+    <section
+      data-card-panel={title}
+      className={`flex min-h-0 flex-col overflow-hidden rounded-[1rem] border p-3 shadow-sm ${toneClass}`}
+    >
+      <h3 className="shrink-0 text-[10.5px] font-black uppercase tracking-[0.16em] text-emerald-800">
+        {title}
+      </h3>
+
+      <div
+        className={`mt-1.5 min-h-0 text-[12.5px] font-semibold leading-normal text-slate-700 ${contentClassName}`}
+      >
+        {children}
+      </div>
+    </section>
+  )
+}
+
+function QrPanel({
+  qrUrl,
+  verifyUrl,
+}: {
+  qrUrl: string | null
+  verifyUrl: string
+}) {
+  return (
+    <aside data-card-panel="front-verification" className="flex items-center justify-center">
+      <div data-card-qr-box="front" className="flex h-[365px] w-[220px] flex-col items-center justify-center rounded-[2rem] border border-slate-200 bg-white/95 px-4 py-5 shadow-lg"
+        style={{ flexShrink: 0 }}>
+        {qrUrl ? (
+          <img
+            src={qrUrl}
+            alt="Membership verification QR code"
+            className="h-[170px] w-[170px] bg-white p-1.5 ring-1 ring-slate-200" style={{ flexShrink: 0 }}
+            draggable={false}
+          />
+        ) : (
+          <div className="flex h-[170px] w-[170px] items-center justify-center rounded-xl bg-slate-100 text-[12px] font-bold text-slate-500 ring-1 ring-slate-200" style={{ flexShrink: 0 }}>
+            QR unavailable
+          </div>
+        )}
+
+        <p data-card-qr-caption className="text-center text-[14px] font-black uppercase tracking-[0.16em] text-slate-500"
+          style={{ width: '100%', flexShrink: 0, whiteSpace: 'nowrap', lineHeight: '19px', marginTop: 20 }}>
+          Scan to verify
+        </p>
+        <p data-card-qr-guidance className="text-center text-[10px] font-semibold text-slate-600"
+          style={{ width: '100%', flexShrink: 0, minHeight: '28px', lineHeight: '14px', marginTop: 6 }}>{liveCheck}</p>
+
+        <p data-card-qr-url className="text-center text-[11px] font-bold text-slate-500"
+          style={{ width: '100%', flexShrink: 0, lineHeight: '16px', marginTop: 12 }}>
+          <FrontVerificationUrl value={verifyUrl} />
+        </p>
+      </div>
+    </aside>
+  )
+}
+
+// Break a long verification URL at the path separator, never inside an issued member number.
+function FrontVerificationUrl({ value }: { value: string }) {
+  const text = displayVerifyUrl(value)
+  const match = /^(.*\/)(JAS-\d{4}-\d{4,10})([?#].*)?$/.exec(text)
+  if (!match) return <span style={{ overflowWrap: 'anywhere' }}>{text}</span>
+  return <span title={text}>
+    <span style={{ display: 'block', overflowWrap: 'anywhere' }}>{match[1]}</span>
+    <span data-card-url-number style={{ display: 'block', whiteSpace: 'nowrap' }}>{match[2]}</span>
+    {match[3] ? <span style={{ display: 'block', overflowWrap: 'anywhere' }}>{match[3]}</span> : null}
+  </span>
+}
+
+function CardFooter({ children }: { children: ReactNode }) {
+  return (
+    <footer className="shrink-0 border-t border-slate-200 bg-slate-100 px-8 py-2">
+      <p className="text-[12px] font-bold leading-5 text-slate-700">
+        {children}
+      </p>
+    </footer>
+  )
 }
 
 function displayVerifyUrl(value: string) {
