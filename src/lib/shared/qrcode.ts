@@ -16,3 +16,12 @@ export async function generateQrDataUrl(
 
   return QRCode.toDataURL(value, options)
 }
+
+export function membershipQrDataUrl(verifyUrl: string) {
+  return generateQrDataUrl(verifyUrl, {
+    width: 768,
+    margin: 4,
+    errorCorrectionLevel: 'H',
+    color: { dark: '#111827', light: '#ffffff' },
+  })
+}

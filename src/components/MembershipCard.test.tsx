@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MembershipCard, type MembershipCardMember } from './MembershipCard'
+import { MembershipCard, membershipPngOptions, type MembershipCardMember } from './MembershipCard'
 
 // Rendering supplied card data must not require a live database connection.
 vi.mock('../lib/supabase/client', () => ({ supabase: {} }))
@@ -20,6 +20,7 @@ const props = { member, photoUrl: null, logoUrl: null, flagUrl: null, qrUrl: 'da
 describe('membership card rendering', () => {
   it.each(['front', 'back'] as const)('preserves verification and member identity on %s', (side) => {
     const html = renderToStaticMarkup(<MembershipCard {...props} side={side} />)
+    expect(html).toContain('Scan to confirm current membership status.')
     expect(html).toContain(props.qrUrl)
     expect(html).toContain('example.org/verify/JAS-2026-1234')
     expect(html).toContain('JAS-2026-1234')
@@ -44,6 +45,10 @@ describe('membership card rendering', () => {
     expect(html).toContain('Chairman Signature')
     expect(html).toContain('>CHAIRMAN<')
     expect(html).not.toContain('GENERAL SECRETARY')
+  })
+  it('exports both sides with one CR80-proportioned scale', () => {
+    expect(membershipPngOptions.width / membershipPngOptions.height).toBeCloseTo(85.60 / 53.98, 3)
+    expect(membershipPngOptions.pixelRatio).toBe(3)
   })
   it('shows explicit fallbacks when assets and membership number are unavailable', () => {
     const html = renderToStaticMarkup(<MembershipCard {...props} qrUrl={null} verifyUrl="" side="front" member={{ ...member, member_no: null }} />)

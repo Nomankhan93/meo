@@ -21,13 +21,14 @@ import {
 import {
   CARD_HEIGHT,
   CARD_WIDTH,
+  membershipPngOptions,
   MembershipCard,
   type CardSide,
   type MembershipCardMember,
 } from '../../../../components/MembershipCard'
 import { supabase } from '../../../../lib/supabase/client'
 import { exportElementAsPng } from '../../../../lib/shared/card-export'
-import { generateQrDataUrl } from '../../../../lib/shared/qrcode'
+import { membershipQrDataUrl } from '../../../../lib/shared/qrcode'
 import { fetchActiveMemberCardDesignation } from '../../../../lib/member-card-designation'
 import { PUBLIC_SITE_ORIGIN } from '../../../../lib/member-card-config'
 
@@ -139,15 +140,7 @@ function AdminMemberCardPage() {
           data.member_no,
         )}`
 
-        const generatedQr = await generateQrDataUrl(publicVerifyUrl, {
-          width: 320,
-          margin: 1,
-          errorCorrectionLevel: 'H',
-          color: {
-            dark: '#111827',
-            light: '#ffffff',
-          },
-        })
+        const generatedQr = await membershipQrDataUrl(publicVerifyUrl)
 
         setVerifyUrl(publicVerifyUrl)
         setQrUrl(generatedQr)
@@ -227,12 +220,7 @@ function AdminMemberCardPage() {
     await exportElementAsPng(
       targetRef.current,
       `${member.member_no}-JWAS-card-${side}.png`,
-      {
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
-        canvasWidth: CARD_WIDTH * 2.5,
-        canvasHeight: CARD_HEIGHT * 2.5,
-      },
+      membershipPngOptions,
     )
   }
 
