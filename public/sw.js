@@ -1,11 +1,15 @@
 const CACHE_PREFIX = 'jas-pwa'
-const CACHE_VERSION = 'v11-user-controlled-updates'
+const CACHE_VERSION = 'v12-branding-assets'
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`
 const CORE_ASSETS = [
   '/offline.html',
   '/manifest.json',
   '/favicon.ico',
   '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
 ]
 
 const FORCE_CLEAR_PARAMS = [
