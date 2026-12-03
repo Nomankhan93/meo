@@ -4,8 +4,8 @@ import { checkProductionConfig, parseEnvText } from './jwas-r62-production-gate.
 const root = new URL('..', import.meta.url).pathname
 const valid = {
   VITE_PUBLIC_SITE_URL: 'https://jwas.app',
-  VITE_SUPABASE_URL: 'https://grnwtiqwivtwxkaqryve.supabase.co',
-  SUPABASE_URL: 'https://grnwtiqwivtwxkaqryve.supabase.co',
+  VITE_SUPABASE_URL: 'https://krcfynmpcdghkauvmwvt.supabase.co',
+  SUPABASE_URL: 'https://krcfynmpcdghkauvmwvt.supabase.co',
   VITE_SUPABASE_ANON_KEY: 'sb_publishable_TEST_KEY_1234567890_1234567890_1234567',
   SUPABASE_SERVICE_ROLE_KEY: 'TEST_ONLY_SERVER_KEY_1234567890_1234567890_1234567890',
   VITE_MEMBERSHIP_PAYMENT_NETWORK: 'Easypaisa',
@@ -50,4 +50,24 @@ test('archive safety sources exclude local design backups', async () => {
   assert.ok(a.includes("--exclude='./.jas-design-backups'"))
   assert.ok(a.includes("-o -name '.jas-design-backups'"))
   assert.ok(b.includes('\\.jas-design-backups(/|$)'))
+})
+
+test('previous Supabase project is rejected', () => {
+  const old = 'https://grnwtiqwivtwxkaqryve.supabase.co'
+  const result = check({
+    VITE_SUPABASE_URL: old,
+    SUPABASE_URL: old,
+  })
+  assert.equal(result.ok, false)
+  assert.ok(result.errors.some(e => e.id === 'VITE_SUPABASE_URL'))
+  assert.ok(result.errors.some(e => e.id === 'SUPABASE_URL'))
+})
+
+test('mixed old and new Supabase projects are rejected', () => {
+  const old = 'https://grnwtiqwivtwxkaqryve.supabase.co'
+  for (const name of ['VITE_SUPABASE_URL', 'SUPABASE_URL']) {
+    const result = check({ [name]: old })
+    assert.equal(result.ok, false)
+    assert.ok(result.errors.some(e => e.id === name))
+  }
 })

@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const EXPECTED_SUPABASE = 'https://grnwtiqwivtwxkaqryve.supabase.co'
+const EXPECTED_SUPABASE = 'https://krcfynmpcdghkauvmwvt.supabase.co'
 const OFFICIAL_ORIGIN = 'https://jwas.app'
 const EXPECTED_CURRENT_FEE = '500'
 
