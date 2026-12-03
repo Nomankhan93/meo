@@ -46,6 +46,54 @@ describe('membership card rendering', () => {
     expect(html).toContain('>CHAIRMAN<')
     expect(html).not.toContain('GENERAL SECRETARY')
   })
+  it('puts issue number first in the original JAS back rail and retains member data', () => {
+    const back = renderToStaticMarkup(<MembershipCard {...props} side="back" />)
+    expect(back.indexOf('Issue number / version')).toBeLessThan(back.indexOf(props.qrUrl))
+    const front = renderToStaticMarkup(<MembershipCard {...props} side="front" />)
+    expect(front).toContain('data-card-design="jwas-jas-direct-v1.1"')
+    expect(front).not.toContain('card-r2-front-art.webp')
+    expect(front).toContain(member.full_name)
+  })
+  it('retains original JAS Tailwind visual elements with JWAS identity and live status', () => {
+    const logoUrl = '/jas/logo.webp'
+    for (const side of ['front', 'back'] as const) {
+      const html = renderToStaticMarkup(<MembershipCard {...props} logoUrl={logoUrl} side={side} />)
+      expect(html).toContain('data-card-design="jwas-jas-direct-v1.1"')
+      expect(html).toContain('from-slate-950 via-emerald-950 to-slate-900')
+      expect(html).toContain('opacity-[0.04]')
+      expect(html).toContain('font-black')
+      expect(html).toContain('>Scan to confirm current membership status.<')
+      expect(html).toContain('>Approved member<')
+      expect(html).not.toContain('card-r2-front-art.webp')
+      expect(html).not.toContain('card-r2-back-art.webp')
+    }
+    const front = renderToStaticMarkup(<MembershipCard {...props} logoUrl={logoUrl} side="front" />)
+    expect(front).toContain('from-yellow-400 via-yellow-300 to-amber-500')
+    expect(front).toContain('grid-cols-[270px_minmax(0,1fr)_230px]')
+    const back = renderToStaticMarkup(<MembershipCard {...props} logoUrl={logoUrl} side="back" />)
+    for (const panel of ['Residential Address', 'Emergency Contact', 'Member Information', 'Verification Instructions', 'Terms and Conditions', 'Issuing Authority']) {
+      expect(back).toContain(`data-card-panel="${panel}"`)
+    }
+    expect(back.indexOf('Issue number / version')).toBeLessThan(back.indexOf(props.qrUrl))
+  })
+
+  it('keeps the direct-port QR captions separate and the entire membership number on one URL line', () => {
+    const number = 'JAS-2026-2147483647'
+    const verifyUrl = `https://jwas.app/verify/${number}`
+    const front = renderToStaticMarkup(<MembershipCard {...props} side="front" member={{ ...member, member_no: number }} verifyUrl={verifyUrl} />)
+    expect(front).toContain('data-card-qr-box="front"')
+    expect(front).toContain('data-card-qr-caption')
+    expect(front).toContain('data-card-qr-guidance')
+    expect(front).toContain(`title="jwas.app/verify/${number}"`)
+    expect(front).toMatch(/data-card-url-number[^>]*white-space:nowrap[^>]*>JAS-2026-2147483647<\/span>/)
+    expect(front).toContain('data-card-fields="front"')
+    expect(front.match(/data-card-field="/g)).toHaveLength(6)
+    const back = renderToStaticMarkup(<MembershipCard {...props} side="back" />)
+    expect(back).toContain('data-card-qr-box="back"')
+    expect(back).toContain('data-card-qr-caption')
+    expect(back).toContain('data-card-qr-guidance')
+  })
+
   it('exports both sides with one CR80-proportioned scale', () => {
     expect(membershipPngOptions.width / membershipPngOptions.height).toBeCloseTo(85.60 / 53.98, 3)
     expect(membershipPngOptions.pixelRatio).toBe(3)

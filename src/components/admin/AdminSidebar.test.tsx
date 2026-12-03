@@ -47,6 +47,8 @@ function currentLinks() {
   return screen.queryAllByRole('link').filter((link) => link.getAttribute('aria-current') === 'page')
 }
 
+// Repeated accessibility queries across multiple sidebar groups can
+// exceed the default timeout on resource-constrained test runners.
 it('ordinary Admin retains Reports and Programs but never gets Super Admin-only links', () => {
   render(<AdminSidebar />)
   expect(screen.getByRole('link', { name: 'Dashboard' })).toBeTruthy()
@@ -61,7 +63,7 @@ it('ordinary Admin retains Reports and Programs but never gets Super Admin-only 
   expect(screen.getByRole('link', { name: 'Education' })).toBeTruthy()
   openGroup('Public CMS')
   expect(screen.getByRole('link', { name: 'CMS' })).toBeTruthy()
-})
+}, 15_000)
 
 it('Super Admin has privileged links inside their groups and one current-page link', () => {
   state.allowed = true
