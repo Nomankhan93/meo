@@ -46,6 +46,13 @@ describe('membership card rendering', () => {
     expect(html).toContain('>CHAIRMAN<')
     expect(html).not.toContain('GENERAL SECRETARY')
   })
+  it('puts verification first in the back rail and keeps the front artwork separate from member data', () => {
+    const back = renderToStaticMarkup(<MembershipCard {...props} side="back" />)
+    expect(back.indexOf(props.qrUrl)).toBeLessThan(back.indexOf('Issue number / version'))
+    const front = renderToStaticMarkup(<MembershipCard {...props} side="front" />)
+    expect(front).toContain('card-r2-front-art.webp')
+    expect(front).toContain(member.full_name)
+  })
   it('exports both sides with one CR80-proportioned scale', () => {
     expect(membershipPngOptions.width / membershipPngOptions.height).toBeCloseTo(85.60 / 53.98, 3)
     expect(membershipPngOptions.pixelRatio).toBe(3)

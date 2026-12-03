@@ -1,3 +1,4 @@
+import { CalendarDays, Droplet, IdCard } from 'lucide-react'
 import { BRAND } from '../lib/branding'
 import type { CSSProperties, ReactNode } from 'react'
 import { getMemberDesignationTitle, type MemberCardDesignation } from '../lib/member-card-designation'
@@ -59,18 +60,16 @@ export function MembershipCard({ side, member, photoUrl, logoUrl, qrUrl, verifyU
       dir="ltr"
       lang="en"
       aria-label={`${member.full_name} membership card, ${side}`}
-      data-card-design="green-crescent-v1-r1"
-      style={{ width: CARD_WIDTH, minWidth: CARD_WIDTH, height: CARD_HEIGHT, flexShrink: 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: 24, border: `1px solid ${LINE}`, background: '#ffffff', color: FOREST, fontFamily: 'Arial, "Segoe UI", sans-serif', lineHeight: 1.4, textAlign: 'left', colorScheme: 'light' }}
+      data-card-design="green-crescent-v1-r2.1"
+      style={{ width: CARD_WIDTH, minWidth: CARD_WIDTH, height: CARD_HEIGHT, flexShrink: 0, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: 24, border: `1px solid ${LINE}`, background: `white url(/jas/card-r2-${side}-art.webp) center / 100% 100% no-repeat`, color: FOREST, fontFamily: 'Arial, "Segoe UI", sans-serif', lineHeight: 1.4, textAlign: 'left', colorScheme: 'light' }}
     >
       {side === 'front' ? (
         <CardFront member={member} logoUrl={logoUrl} photoUrl={photoUrl} qrUrl={qrUrl} verifyUrl={verifyUrl} />
       ) : (
         <>
-          <header style={{ padding: 10, textAlign: 'center', background: FOREST, color: 'white', fontSize: 32, fontWeight: 800 }}>CARDHOLDER INFORMATION</header>
+          <header aria-label="Cardholder information" style={{ height: 92, flexShrink: 0 }} />
           <CardBack member={member} qrUrl={qrUrl} verifyUrl={verifyUrl} />
-          <footer style={{ background: FOREST, color: 'white', display: 'flex', justifyContent: 'space-around', alignItems: 'center', height: 54, flexShrink: 0, fontSize: 24, fontWeight: 700 }}>
-            <span>{BRAND.name.toUpperCase()}</span><i style={{ color: '#eee09d' }}>{BRAND.tagline}</i>
-          </footer>
+          <footer aria-label={BRAND.name.toUpperCase() + ' — ' + BRAND.tagline} style={{ height: 101, flexShrink: 0 }} />
         </>
       )}
     </article>
@@ -84,40 +83,41 @@ function memberStatus(status: MembershipCardMember['status']) {
 function CardFront({ member, logoUrl, photoUrl, qrUrl, verifyUrl }: Omit<MembershipCardProps, 'side' | 'flagUrl'>) {
   return (
     <>
-      <header style={{ display: 'grid', gridTemplateColumns: '292px 1fr 300px', height: 180, flexShrink: 0, position: 'relative' }}>
-        <div style={{ display: 'grid', placeItems: 'center', color: 'white', background: FOREST, borderBottomRightRadius: 76 }}>
-          {logoUrl ? <img src={logoUrl} alt="Jatt Welfare Alliance Sindh logo" style={{ width: 152, height: 152, objectFit: 'contain', borderRadius: '50%' }} /> : BRAND.shortName}
+      <header aria-label={BRAND.name.toUpperCase() + ' — ' + BRAND.tagline} style={{ height: 231, flexShrink: 0 }}>
+        <div style={{ margin: '14px 0 0 105px', width: 204, height: 204, background: FOREST, borderRadius: '50%', display: 'grid', placeItems: 'center', color: 'white' }}>
+          {logoUrl ? <img src={logoUrl} alt="Jatt Welfare Alliance Sindh logo" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'contain' }} /> : BRAND.shortName}
         </div>
-        <div style={{ alignSelf: 'center', paddingLeft: 30 }}>
-          <h2 style={{ margin: 0, fontSize: 48, lineHeight: 1.02 }}>{BRAND.name.toUpperCase()}</h2>
-          <p style={{ ...labelStyle, margin: '5px 0' }}>Membership card</p>
-          <i style={{ fontSize: 23 }}>{BRAND.tagline}</i>
-        </div>
-        <img src="/jas/card-mausoleum.webp" alt="" style={{ position: 'absolute', top: 0, right: 0, width: 300, height: 294, objectFit: 'cover', objectPosition: 'center' }} />
       </header>
-      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '242px minmax(0,1fr) 300px', gap: 30, padding: '20px 28px', minHeight: 0 }}>
+      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '262px minmax(0,1fr) 250px', gap: 36, gridTemplateRows: 'minmax(0,1fr)', padding: '8px 36px 14px', minHeight: 0 }}>
         <section>
-          <div style={{ height: 268, background: '#eff4ef', borderRadius: 20, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-            {photoUrl ? <img src={photoUrl} alt={member.full_name + ' profile photo'} style={{ width: '100%', height: 268, objectFit: 'cover', objectPosition: 'center top' }} /> : 'Photo unavailable'}
+          <div style={{ height: 256, border: '3px solid white', boxShadow: '0 1px 4px #809287', background: '#eff4ef', borderRadius: 25, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
+            {photoUrl ? <img src={photoUrl} alt={member.full_name + ' profile photo'} style={{ width: '100%', height: 256, objectFit: 'cover', objectPosition: 'center top' }} /> : 'Photo unavailable'}
           </div>
-          <p style={{ background: { approved: FOREST, pending: '#734b08', rejected: '#802739' }[member.status], color: 'white', padding: 8, borderRadius: 8, textAlign: 'center', fontWeight: 700, fontSize: 21 }}>{memberStatus(member.status)}</p>
+          <p style={{ background: { approved: FOREST, pending: '#734b08', rejected: '#802739' }[member.status], color: 'white', margin: '13px 0 10px', padding: 7, borderRadius: 8, textAlign: 'center', fontWeight: 700, fontSize: 21 }}>{memberStatus(member.status)}</p>
           <Field label="Designation" value={getMemberDesignationTitle(member.activeDesignation) || 'Member'} />
         </section>
         <section>
           <p style={labelStyle}>Member name</p>
-          <h3 style={{ fontWeight: 800, margin: '4px 0 20px', overflowWrap: 'anywhere', fontSize: fitSize(member.full_name, 56, 27, 20), lineHeight: 1.1 }}>{member.full_name}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 28, borderTop: '2px solid #95b798', paddingTop: 25 }}>
+          <h3 style={{ fontWeight: 800, margin: '4px 0 12px', overflowWrap: 'anywhere', fontSize: Math.min(56, Math.max(28, 1000 / Math.max(1, member.full_name.length) + 10)), lineHeight: 1.1 }}>{member.full_name}</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '22px 30px', backgroundImage: 'linear-gradient(#73a96d,#73a96d)', backgroundSize: '2px calc(100% - 24px)', backgroundPosition: 'center bottom', backgroundRepeat: 'no-repeat', borderTop: '2px solid #95b798', paddingTop: 14 }}>
             <Field label="Father name" value={member.father_name} /><Field label="District" value={member.district} />
             <Field label="Taluka" value={member.taluka} /><Field label="Profession" value={member.profession} />
           </div>
         </section>
         <aside style={{ alignSelf: 'end', textAlign: 'center', overflowWrap: 'anywhere', fontSize: 18, lineHeight: 1.18 }}>
-          <QrBlock qrUrl={qrUrl} size={272} /><strong>{liveCheck}</strong><br />{displayVerifyUrl(verifyUrl)}
+          <div title={liveCheck} aria-label={displayVerifyUrl(verifyUrl)}><QrBlock qrUrl={qrUrl} size={232} /></div>
         </aside>
       </div>
-      <footer style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr .8fr', padding: '21px 34px', background: FOREST, color: 'white', gap: 30 }}>
-        {[['Membership number', member.member_no || 'Not issued'], ['Approved on', member.status === 'approved' ? formatDate(member.approved_at) : 'Not approved'], ['Blood group', member.blood_group || 'Not provided']].map(([label, value]) => (
-          <div key={label}><div style={{ fontSize: 22, textTransform: 'uppercase' }}>{label}</div><strong style={{ fontSize: 36 }}>{value}</strong></div>
+      <footer style={{ display: 'grid', gridTemplateColumns: '1.35fr 1.08fr 1fr', alignItems: 'center', height: 126, flexShrink: 0, boxSizing: 'border-box', padding: '12px 25px', background: FOREST, borderRadius: 24, color: 'white' }}>
+        {[
+          { Icon: IdCard, label: 'Membership number', value: member.member_no || 'Not issued' },
+          { Icon: CalendarDays, label: 'Approved on', value: member.status === 'approved' ? formatDate(member.approved_at) : 'Not approved' },
+          { Icon: Droplet, label: 'Blood group', value: member.blood_group || 'Not provided' },
+        ].map(({ Icon, label, value }, index) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 18, paddingLeft: 18, borderLeft: index ? '3px solid #72a849' : undefined }}>
+            <Icon size={50} aria-hidden="true" />
+            <div><div style={{ fontSize: 22, fontWeight: 700, textTransform: 'uppercase' }}>{label}</div><strong style={{ fontSize: 34 }}>{value}</strong></div>
+          </div>
         ))}
       </footer>
     </>
@@ -127,8 +127,8 @@ function CardFront({ member, logoUrl, photoUrl, qrUrl, verifyUrl }: Omit<Members
 function CardBack({ member, qrUrl, verifyUrl }: Pick<MembershipCardProps, 'member' | 'qrUrl' | 'verifyUrl'>) {
   const designation = getMemberDesignationTitle(member.activeDesignation) || 'Member'
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: '330px minmax(0,1fr)', gap: 24, padding: '12px 22px' }}>
-      <div style={{ gridColumn: 2, gridRow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 6, minWidth: 0 }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateRows: 'minmax(0,1fr)', gridTemplateColumns: '290px minmax(0,1fr)', gap: 24, padding: '12px 30px 16px', color: '#15263c' }}>
+      <div data-card-back-details style={{ paddingRight: 160, paddingBottom: 34, gridColumn: 2, gridRow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 6, minWidth: 0 }}>
         <Panel title="Residential address">
           <p style={{ margin: '4px 0', fontSize: fitSize(member.address || '', 30, 22, 78), fontWeight: 700, lineHeight: 1.12, overflowWrap: 'anywhere' }}>{member.address || 'Not provided'}</p>
           <p style={{ margin: 0, fontSize: 22 }}>{[member.taluka, member.district].filter(Boolean).join(', ')}</p>
@@ -136,8 +136,8 @@ function CardBack({ member, qrUrl, verifyUrl }: Pick<MembershipCardProps, 'membe
         <Panel title="Emergency contact">
           <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr 1fr', gap: 12, alignItems: 'start', fontSize: 26, lineHeight: 1.15, overflowWrap: 'anywhere' }}>
             <strong>{member.emergency_contact_name || 'Not provided'}</strong>
-            <span>{member.emergency_contact_relation || 'Not provided'}</span>
-            <strong>{formatMobile(member.emergency_contact_mobile)}</strong>
+            <span style={{ borderLeft: `2px solid ${LINE}`, paddingLeft: 14 }}>Relation: {member.emergency_contact_relation || 'Not provided'}</span>
+            <strong style={{ color: '#087c7b', borderLeft: `2px solid ${LINE}`, paddingLeft: 14 }}>{formatMobile(member.emergency_contact_mobile)}</strong>
           </div>
         </Panel>
         <Panel title="Personal record">
@@ -162,28 +162,17 @@ function CardBack({ member, qrUrl, verifyUrl }: Pick<MembershipCardProps, 'membe
 
         </div>
       </div>
-      <aside style={{ borderRadius: 12, padding: '6px 12px', boxSizing: 'border-box', gridColumn: 1, gridRow: 1, background: '#f1f7f1', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
-        <div>
-          <p style={{ ...labelStyle, color: TEAL, fontSize: 20 }}>Issue number / version</p>
-          <p style={{ margin: '7px 0 0', fontSize: 25, fontWeight: 800, overflowWrap: 'anywhere' }}>{buildMemberCardIssueLabel(member.member_no)}</p>
+      <aside aria-label={memberStatus(member.status)} style={{ gridColumn: 1, gridRow: 1, paddingRight: 22, borderRight: '4px solid #196632', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
+        <div style={{ alignSelf: 'center', border: '3px solid #c5e3ce', borderRadius: 24, overflow: 'hidden' }}>
+          <QrBlock qrUrl={qrUrl} size={218} />
         </div>
-        <div>
-          <QrBlock qrUrl={qrUrl} size={282} />
-          <p style={{ margin: '9px 0 0', textAlign: 'center', fontSize: 20, fontWeight: 700 }}>{liveCheck}</p>
+        <strong title={liveCheck} style={{ textAlign: 'center', background: '#d3efda', borderRadius: 16, padding: 7, fontSize: 23, lineHeight: 1.12 }}>Scan to verify membership</strong>
+        <div><p style={{ ...labelStyle, fontSize: 17 }}>Issue number / version</p><strong style={{ fontSize: 22 }}>{buildMemberCardIssueLabel(member.member_no)}</strong></div>
+        <div><p style={labelStyle}>Verification URL</p><p style={{ margin: '4px 0', fontSize: 17, overflowWrap: 'anywhere' }}>{displayVerifyUrl(verifyUrl)}</p></div>
+        <div style={{ textAlign: 'center', fontWeight: 700, color: '#111' }}>
+          <img src={SIGNATURE_PATH} alt="Chairman signature" style={{ display: 'block', width: '100%', height: 64, objectFit: 'contain' }} />
+          <div style={{ fontSize: 23 }}>Chairman Signature</div><div style={{ fontSize: 16 }}>CHAIRMAN</div>
         </div>
-        <div>
-          <p style={{ ...labelStyle, fontSize: 20 }}>Verification URL</p>
-          <p style={{ margin: '6px 0 0', fontSize: 18, lineHeight: 1.15, overflowWrap: 'anywhere' }}>{displayVerifyUrl(verifyUrl)}</p>
-        </div>
-          <section style={{ display: 'flex', flexDirection: 'column', minHeight: 0, paddingTop: 3 }}>
-            <p style={{ ...labelStyle, color: TEAL }}>Issuing authority</p>
-            <img src={SIGNATURE_PATH} alt="Chairman signature" draggable={false} style={{ width: 180, height: 60, maxWidth: '100%', objectFit: 'contain', objectPosition: 'left center', margin: '6px 0', flexShrink: 0 }} />
-            <div style={{ borderTop: `1px solid ${LINE}`, paddingTop: 7 }}>
-              <p style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Chairman Signature</p>
-              <p style={{ margin: '3px 0 0', fontSize: 11, color: MUTED, fontWeight: 700, letterSpacing: 1 }}>CHAIRMAN</p>
-            </div>
-          </section>
-        <p style={labelStyle}>{memberStatus(member.status)}</p>
       </aside>
     </div>
   )
