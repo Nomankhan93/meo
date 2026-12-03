@@ -179,10 +179,10 @@ function CardBack({ member, qrUrl, verifyUrl }: Pick<MembershipCardProps, 'membe
           </Panel>
           <section style={{ display: 'flex', flexDirection: 'column', minHeight: 0, paddingTop: 3 }}>
             <p style={{ ...labelStyle, color: TEAL }}>Issuing authority</p>
-            <img src={SIGNATURE_PATH} alt="Authorized signature" draggable={false} style={{ width: 230, height: 80, maxWidth: '100%', objectFit: 'contain', objectPosition: 'left center', margin: '6px 0', flexShrink: 0 }} />
+            <img src={SIGNATURE_PATH} alt="Chairman signature" draggable={false} style={{ width: 230, height: 80, maxWidth: '100%', objectFit: 'contain', objectPosition: 'left center', margin: '6px 0', flexShrink: 0 }} />
             <div style={{ borderTop: `1px solid ${LINE}`, paddingTop: 7 }}>
-              <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Authorized Signature</p>
-              <p style={{ margin: '3px 0 0', fontSize: 11, color: MUTED, fontWeight: 700, letterSpacing: 1 }}>GENERAL SECRETARY</p>
+              <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Chairman Signature</p>
+              <p style={{ margin: '3px 0 0', fontSize: 11, color: MUTED, fontWeight: 700, letterSpacing: 1 }}>CHAIRMAN</p>
             </div>
           </section>
         </div>

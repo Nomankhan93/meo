@@ -40,6 +40,10 @@ describe('membership card rendering', () => {
       expect(html).toContain(value)
     }
     expect(html).toContain('/jas/signature.png')
+    expect(html).toContain('alt="Chairman signature"')
+    expect(html).toContain('Chairman Signature')
+    expect(html).toContain('>CHAIRMAN<')
+    expect(html).not.toContain('GENERAL SECRETARY')
   })
   it('shows explicit fallbacks when assets and membership number are unavailable', () => {
     const html = renderToStaticMarkup(<MembershipCard {...props} qrUrl={null} verifyUrl="" side="front" member={{ ...member, member_no: null }} />)
