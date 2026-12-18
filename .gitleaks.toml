@@ -1,0 +1,9 @@
+[allowlist]
+description = "Allow verified non-secret documentation and security-test fixtures"
+commits = [
+  "875c5077ebc911faab73ed72c4d3af07271ffedc"
+]
+paths = [
+  '''docs/MOBILE_UX12_RELEASE_CHECKLIST\.md''',
+  '''scripts/jwas-r62-production-gate\.test\.mjs'''
+]
