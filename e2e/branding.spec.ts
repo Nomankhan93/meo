@@ -4,13 +4,13 @@ import { installSyntheticSession, verifySyntheticSession } from './fixtures/mobi
 test.use({ serviceWorkers: 'block' })
 test.afterEach(async ({ page }, info) => verifySyntheticSession(page, info))
 
-test('JWAS desktop identity preserves the UX.14 accordion and persisted icon rail', async ({ page, baseURL }) => {
+test('Meo Ittehad desktop identity preserves the UX.14 accordion and persisted icon rail', async ({ page, baseURL }) => {
   test.skip(!['127.0.0.1', 'localhost'].includes(new URL(baseURL!).hostname), 'Local synthetic UI only')
   await installSyntheticSession(page, { role: 'admin', language: 'en' })
   await page.goto('/admin/programs/education')
   const sidebar = page.locator('.admin-sidebar').first()
-  await expect(sidebar.getByText('JWAS Admin Panel', { exact: true })).toBeVisible()
-  await expect(sidebar.getByText('JWAS Management Console', { exact: true })).toBeVisible()
+  await expect(sidebar.getByText('Meo Ittehad Admin Panel', { exact: true })).toBeVisible()
+  await expect(sidebar.getByText('Meo Ittehad Management Console', { exact: true })).toBeVisible()
   await expect(sidebar.getByRole('button', { name: 'Programs', exact: true })).toHaveAttribute('aria-expanded', 'true')
   await expect(sidebar.getByRole('link', { name: 'Education', exact: true })).toHaveAttribute('aria-current', 'page')
   await page.screenshot({ path: '/tmp/jwas-b1-sidebar.png', fullPage: true })
@@ -25,6 +25,6 @@ test('JWAS desktop identity preserves the UX.14 accordion and persisted icon rai
   await sidebar.getByRole('button', { name: 'Programs', exact: true }).click()
   await expect(sidebar).not.toHaveClass(/is-collapsed/)
   await expect(sidebar.getByRole('link', { name: 'Education', exact: true })).toHaveAttribute('aria-current', 'page')
-  await expect(sidebar.getByText('JWAS Admin Panel', { exact: true })).toBeVisible()
+  await expect(sidebar.getByText('Meo Ittehad Admin Panel', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 })

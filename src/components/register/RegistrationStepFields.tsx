@@ -484,7 +484,7 @@ export function RegistrationStepFields({
         />
         <span>
           I confirm that the provided information is true and authorize{' '}
-          <strong>Jatt Welfare Alliance Sindh</strong> to review it for membership
+          <strong>Pakistan Meo Ittehad</strong> to review it for membership
           approval and digital card issuance.
         </span>
       </label>

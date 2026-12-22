@@ -8,7 +8,7 @@ Required Supabase Edge Function secrets:
 npx supabase secrets set \
   BREVO_API_KEY="your-brevo-api-key" \
   BREVO_SENDER_EMAIL="support@jasofficial.org" \
-  BREVO_SENDER_NAME="Jatt Alliance Sindh" \
+  BREVO_SENDER_NAME="Pakistan Meo Ittehad" \
   EMAIL_WORKER_SECRET="generate-a-long-random-secret" \
   PUBLIC_SITE_URL="https://jasofficial.org"
 ```

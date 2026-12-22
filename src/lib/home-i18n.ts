@@ -6,11 +6,11 @@ type TextDirection = 'ltr' | 'rtl'
 const homeCopy = {
   en: {
     portalBadge: 'Official Membership Portal',
-    brandLine: 'Jatt Welfare Alliance Sindh · JWAS',
+    brandLine: 'Pakistan Meo Ittehad · Ittehad · Khidmat · Waqar',
     heroTitleLine1: 'Member Portal',
-    heroTitleLine2: 'for JWAS',
+    heroTitleLine2: 'for Meo Ittehad',
     heroDescription:
-      'A focused digital system for JWAS membership registration, manual payment receipt verification, admin approval, QR-based digital cards and member-linked support programs.',
+      'A focused digital system for Meo Ittehad membership registration, manual payment receipt verification, admin approval, QR-based digital cards and member-linked support programs.',
     actions: {
       apply: 'Apply for Membership',
       viewPrograms: 'View Programs',
@@ -56,7 +56,7 @@ const homeCopy = {
         'Program cards are now cleaned and status badges reflect the current portal rollout instead of marking every module as fully active.',
       membership: {
         title: 'Membership Portal',
-        text: 'Register as a JWAS member, track approval status and access your digital membership card.',
+        text: 'Register as a Meo Ittehad member, track approval status and access your digital membership card.',
         badge: 'Active',
       },
       education: {
@@ -134,11 +134,11 @@ const homeCopy = {
   },
   ur: {
     portalBadge: 'آفیشل ممبرشپ پورٹل',
-    brandLine: 'جٹ ویلفیئر الائنس سندھ · JWAS',
+    brandLine: 'پاکستان میؤ اتحاد · اتحاد، خدمت، وقار',
     heroTitleLine1: 'ممبر پورٹل',
-    heroTitleLine2: 'JWAS کے لیے',
+    heroTitleLine2: 'Meo Ittehad کے لیے',
     heroDescription:
-      'JWAS ممبرشپ رجسٹریشن، مینول پیمنٹ رسید ویریفکیشن، ایڈمن منظوری، QR ڈیجیٹل کارڈز اور ممبر سے منسلک سپورٹ پروگرامز کے لیے ایک فوکسڈ ڈیجیٹل سسٹم۔',
+      'Meo Ittehad ممبرشپ رجسٹریشن، مینول پیمنٹ رسید ویریفکیشن، ایڈمن منظوری، QR ڈیجیٹل کارڈز اور ممبر سے منسلک سپورٹ پروگرامز کے لیے ایک فوکسڈ ڈیجیٹل سسٹم۔',
     actions: {
       apply: 'ممبرشپ کے لیے اپلائی کریں',
       viewPrograms: 'پروگرامز دیکھیں',
@@ -184,7 +184,7 @@ const homeCopy = {
         'پروگرام کارڈز اب صاف ہیں اور اسٹیٹس بیجز موجودہ پورٹل رول آؤٹ کے مطابق ہیں، ہر ماڈیول کو مکمل ایکٹو نہیں دکھایا گیا۔',
       membership: {
         title: 'ممبرشپ پورٹل',
-        text: 'JWAS ممبر کے طور پر رجسٹر ہوں، منظوری اسٹیٹس ٹریک کریں اور اپنا ڈیجیٹل ممبرشپ کارڈ حاصل کریں۔',
+        text: 'Meo Ittehad ممبر کے طور پر رجسٹر ہوں، منظوری اسٹیٹس ٹریک کریں اور اپنا ڈیجیٹل ممبرشپ کارڈ حاصل کریں۔',
         badge: 'فعال',
       },
       education: {
@@ -262,11 +262,11 @@ const homeCopy = {
   },
   sd: {
     portalBadge: 'آفيشل ميمبرشپ پورٽل',
-    brandLine: 'جٽ ويلفيئر الائنس سنڌ · JWAS',
+    brandLine: 'پاڪستان ميئو اتحاد · اتحاد، خدمت، وقار',
     heroTitleLine1: 'ميمبر پورٽل',
-    heroTitleLine2: 'JWAS لاءِ',
+    heroTitleLine2: 'Meo Ittehad لاءِ',
     heroDescription:
-      'JWAS ميمبرشپ رجسٽريشن، مينول پيمنٽ رسيد ويريفڪيشن، ايڊمن منظوري، QR ڊجيٽل ڪارڊز ۽ ميمبر سان ڳنڍيل سپورٽ پروگرامز لاءِ هڪ فوڪسڊ ڊجيٽل سسٽم.',
+      'Meo Ittehad ميمبرشپ رجسٽريشن، مينول پيمنٽ رسيد ويريفڪيشن، ايڊمن منظوري، QR ڊجيٽل ڪارڊز ۽ ميمبر سان ڳنڍيل سپورٽ پروگرامز لاءِ هڪ فوڪسڊ ڊجيٽل سسٽم.',
     actions: {
       apply: 'ميمبرشپ لاءِ اپلائي ڪريو',
       viewPrograms: 'پروگرام ڏسو',
@@ -312,7 +312,7 @@ const homeCopy = {
         'پروگرام ڪارڊز هاڻي صاف آهن ۽ اسٽيٽس بيجز موجوده پورٽل رول آئوٽ مطابق آهن، هر ماڊيول کي مڪمل ايڪٽو نه ڏيکاريو ويو.',
       membership: {
         title: 'ميمبرشپ پورٽل',
-        text: 'JWAS ميمبر طور رجسٽر ٿيو، منظوري اسٽيٽس ٽريڪ ڪريو ۽ پنهنجو ڊجيٽل ميمبرشپ ڪارڊ حاصل ڪريو.',
+        text: 'Meo Ittehad ميمبر طور رجسٽر ٿيو، منظوري اسٽيٽس ٽريڪ ڪريو ۽ پنهنجو ڊجيٽل ميمبرشپ ڪارڊ حاصل ڪريو.',
         badge: 'فعال',
       },
       education: {

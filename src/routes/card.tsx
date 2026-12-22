@@ -36,7 +36,7 @@ export const Route = createFileRoute('/card')({
   component: CardPage,
 })
 
-const JAS_LOGO_PATH = '/jas/logo.jpeg'
+const MEO_LOGO_PATH = '/meo/logo.svg'
 const JAS_FLAG_PATH = '/jas/flag.jpeg'
 const MEMBER_PHOTO_BUCKET = 'member-photos'
 const SIGNED_URL_TTL_SECONDS = 60 * 60
@@ -103,7 +103,7 @@ const cardPageText: Record<AppLanguage, CardPageText> = {
     backDashboard: 'Back to Dashboard',
     eyebrow: 'Digital Member ID',
     title: 'Digital Membership Card',
-    description: 'Preview, verify and download your official Jatt Welfare Alliance Sindh digital membership card.',
+    description: 'Preview, verify and download your official Pakistan Meo Ittehad digital membership card.',
     refresh: 'Refresh',
     summaryMember: 'Member',
     summaryStatus: 'Status',
@@ -156,7 +156,7 @@ const cardPageText: Record<AppLanguage, CardPageText> = {
     backDashboard: 'ڈیش بورڈ پر واپس',
     eyebrow: 'ڈیجیٹل ممبر آئی ڈی',
     title: 'ڈیجیٹل ممبرشپ کارڈ',
-    description: 'اپنا سرکاری جٹ ویلفیئر الائنس سندھ ڈیجیٹل ممبرشپ کارڈ دیکھیں، تصدیق کریں اور ڈاؤن لوڈ کریں۔',
+    description: 'اپنا سرکاری پاکستان میؤ اتحاد ڈیجیٹل ممبرشپ کارڈ دیکھیں، تصدیق کریں اور ڈاؤن لوڈ کریں۔',
     refresh: 'تازہ کریں',
     summaryMember: 'ممبر',
     summaryStatus: 'اسٹیٹس',
@@ -209,7 +209,7 @@ const cardPageText: Record<AppLanguage, CardPageText> = {
     backDashboard: 'ڊيش بورڊ ڏانهن واپس',
     eyebrow: 'ڊجيٽل ميمبر آءِ ڊي',
     title: 'ڊجيٽل ميمبرشپ ڪارڊ',
-    description: 'پنهنجو سرڪاري جٽ ويلفيئر الائنس سنڌ ڊجيٽل ميمبرشپ ڪارڊ ڏسو، تصديق ڪريو ۽ ڊائون لوڊ ڪريو.',
+    description: 'پنهنجو سرڪاري پاڪستان ميئو اتحاد ڊجيٽل ميمبرشپ ڪارڊ ڏسو، تصديق ڪريو ۽ ڊائون لوڊ ڪريو.',
     refresh: 'تازو ڪريو',
     summaryMember: 'ميمبر',
     summaryStatus: 'اسٽيٽس',
@@ -313,11 +313,11 @@ function CardPage() {
 
       try {
         const [logoDataUrl, flagDataUrl] = await Promise.all([
-          imageUrlToDataUrl(JAS_LOGO_PATH),
+          imageUrlToDataUrl(MEO_LOGO_PATH),
           imageUrlToDataUrl(JAS_FLAG_PATH),
         ])
 
-        setLogoUrl(logoDataUrl || JAS_LOGO_PATH)
+        setLogoUrl(logoDataUrl || MEO_LOGO_PATH)
         setFlagUrl(flagDataUrl || JAS_FLAG_PATH)
 
         const {
@@ -434,7 +434,7 @@ function CardPage() {
 
     await exportElementAsPng(
       targetRef.current,
-      `${member.member_no}-JWAS-card-${side}.png`,
+      `${member.member_no}-Meo-Ittehad-card-${side}.png`,
       membershipPngOptions,
     )
   }

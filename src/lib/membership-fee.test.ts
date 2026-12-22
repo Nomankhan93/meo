@@ -60,7 +60,7 @@ it('accepts bounded receipt files and rejects unsafe types and empty/oversized f
 
 
 describe('R6.2-P1 payment instruction safety', () => {
-  const valid = { verified: 'true', network: 'Easypaisa', accountTitle: 'JWAS Verified Treasurer', accountNumber: '03001234567' }
+  const valid = { verified: 'true', network: 'Easypaisa', accountTitle: 'Meo Ittehad Verified Treasurer', accountNumber: '03001234567' }
   it('never displays hardcoded or unverified account instructions', () => {
     expect(resolveMembershipPaymentAccount({ ...valid, verified: undefined })).toBeNull()
     expect(resolveMembershipPaymentAccount({ ...valid, verified: 'false' })).toBeNull()

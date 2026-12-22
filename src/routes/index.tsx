@@ -10,33 +10,33 @@ export const Route = createFileRoute('/')({ component: HomePage })
 const welcome = {
   en: {
     title: 'One community.', accent: 'A stronger tomorrow.',
-    description: 'Your JWAS membership, digital card and community support—all in one place.',
-    login: 'Login', signup: 'Create account', welcome: 'Welcome to JWAS',
+    description: 'Your Meo Ittehad membership, digital card and community support—all in one place.',
+    login: 'Login', signup: 'Create account', welcome: 'Welcome to Meo Ittehad',
     account: 'Your membership starts here',
     help: 'Already a member? Login to manage your membership. New here? Create an account to get started.',
     note: "Pay Rs. 500 and upload your receipt for admin verification. No additional tax or processing charges.",
-    programs: 'Supporting our community', about: 'About JWAS', contact: 'Contact',
-    footer: 'Jatt Welfare Alliance Sindh · Membership & community support',
+    programs: 'Supporting our community', about: 'About Meo Ittehad', contact: 'Contact',
+    footer: 'Pakistan Meo Ittehad · Membership & community support',
   },
   ur: {
     title: 'ایک برادری۔', accent: 'ایک بہتر کل۔',
-    description: 'آپ کی جٹ ویلفیئر الائنس سندھ کی رکنیت، ڈیجیٹل کارڈ اور فلاحی سہولیات — ایک ہی جگہ۔',
-    login: 'لاگ اِن', signup: 'اکاؤنٹ بنائیں', welcome: 'جٹ ویلفیئر الائنس سندھ میں خوش آمدید',
+    description: 'آپ کی پاکستان میؤ اتحاد کی رکنیت، ڈیجیٹل کارڈ اور فلاحی سہولیات — ایک ہی جگہ۔',
+    login: 'لاگ اِن', signup: 'اکاؤنٹ بنائیں', welcome: 'پاکستان میؤ اتحاد میں خوش آمدید',
     account: 'آپ کی رکنیت کا سفر یہاں سے شروع ہوتا ہے',
     help: 'پہلے سے اکاؤنٹ ہے؟ اپنی رکنیت کے لیے لاگ اِن کریں۔ نئے صارف اکاؤنٹ بنا کر آغاز کریں۔',
     note: "500 روپے ادا کریں اور تصدیق کے لیے رسید اپ لوڈ کریں۔ کوئی اضافی ٹیکس یا پراسیسنگ چارجز نہیں۔",
     programs: 'اپنی برادری کی خدمت', about: 'ہمارے بارے میں', contact: 'رابطہ',
-    footer: 'جٹ ویلفیئر الائنس سندھ · رکنیت اور فلاحی سہولیات',
+    footer: 'پاکستان میؤ اتحاد · رکنیت اور فلاحی سہولیات',
   },
   sd: {
     title: 'هڪ برادري۔', accent: 'هڪ بهتر سڀاڻي۔',
-    description: 'توهان جي جٽ ويلفيئر الائنس سنڌ جي ميمبرشپ، ڊجيٽل ڪارڊ ۽ فلاحي سهولتون — هڪ ئي هنڌ۔',
-    login: 'لاگ اِن', signup: 'اڪائونٽ ٺاهيو', welcome: 'جٽ ويلفيئر الائنس سنڌ ۾ ڀليڪار',
+    description: 'توهان جي پاڪستان ميئو اتحاد جي ميمبرشپ، ڊجيٽل ڪارڊ ۽ فلاحي سهولتون — هڪ ئي هنڌ۔',
+    login: 'لاگ اِن', signup: 'اڪائونٽ ٺاهيو', welcome: 'پاڪستان ميئو اتحاد ۾ ڀليڪار',
     account: 'توهان جي ميمبرشپ جي شروعات هتان ٿئي ٿي',
     help: 'اڳ ۾ اڪائونٽ آهي؟ پنهنجي ميمبرشپ لاءِ لاگ اِن ٿيو. نوان صارف اڪائونٽ ٺاهي شروعات ڪن۔',
     note: "500 رپيا ادا ڪريو ۽ تصديق لاءِ رسيد اپ لوڊ ڪريو. ڪو اضافي ٽيڪس يا پروسيسنگ چارج ناهي۔",
     programs: 'پنهنجي برادري جي خدمت', about: 'اسان بابت', contact: 'رابطو',
-    footer: 'جٽ ويلفيئر الائنس سنڌ · ميمبرشپ ۽ فلاحي سهولتون',
+    footer: 'پاڪستان ميئو اتحاد · ميمبرشپ ۽ فلاحي سهولتون',
   },
 }
 
@@ -55,7 +55,7 @@ function HomePage() {
     <div className="welcome-page" dir={direction}>
       <header className="welcome-header">
         <Link to="/" className="welcome-brand" aria-label={BRAND.name}>
-          <img src="/jas/logo.jpeg" width="52" height="52" alt="" />
+          <img src="/meo/logo.svg" width="52" height="52" alt="" />
           <span><strong>{BRAND.name}</strong></span>
         </Link>
         <LanguageSwitcher />

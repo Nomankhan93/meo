@@ -36,7 +36,7 @@
   align-items: center;
   gap: 0.85rem;
   border-radius: 1.25rem;
-  background: linear-gradient(135deg, #142d4e, #076b76);
+  background: linear-gradient(135deg, #0B3D2E, #0B3D2E);
   padding: 0.9rem;
   color: white;
   box-shadow: 0 18px 40px rgba(11,47,29,0.18);
@@ -650,7 +650,7 @@ button.admin-quick-action {
 }
 .report-table-scroll:focus-visible,
 .report-section-nav a:focus-visible {
-  outline: 3px solid #087f8c;
+  outline: 3px solid #14532d;
   outline-offset: 2px;
 }
 .report-table-scroll :is(th, td):first-child {

@@ -1,7 +1,7 @@
 /* Scoped touch, keyboard and mixed-script refinements. */
 .jas-header :is(a, button, summary):focus-visible,
 .reg-page :is(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid #087f8c;
+  outline: 3px solid #14532d;
   outline-offset: 3px;
 }
 .jas-profile-summary [dir="ltr"] {

@@ -217,7 +217,7 @@ self.addEventListener('fetch', (event) => {
   const isManifest = url.pathname === '/manifest.json'
   const isOfflinePage = url.pathname === '/offline.html'
   const isMutablePublicAsset =
-    url.pathname.startsWith('/jas/') || isManifest || isOfflinePage
+    url.pathname.startsWith('/jas/') || url.pathname.startsWith('/meo/') || isManifest || isOfflinePage
   const isScriptOrStyle =
     request.destination === 'script' ||
     request.destination === 'style' ||
@@ -243,18 +243,18 @@ self.addEventListener('push', (event) => {
       payload = event.data.json()
     } catch {
       payload = {
-        title: 'JWAS Update',
+        title: 'Meo Ittehad Update',
         body: event.data.text(),
       }
     }
   }
 
-  const title = payload.title || 'JWAS Update'
+  const title = payload.title || 'Meo Ittehad Update'
   const options = {
     body:
       payload.body ||
       payload.message ||
-      'You have a new update in the JWAS member portal.',
+      'You have a new update in the Meo Ittehad member portal.',
     icon: payload.icon || '/icon-192.png',
     badge: payload.badge || '/icon-192.png',
     tag: payload.tag || payload.notification_id || 'jas-update',

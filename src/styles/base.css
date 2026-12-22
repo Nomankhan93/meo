@@ -1,32 +1,35 @@
 /* ─── Design Tokens ──────────────────────────────────── */
 :root {
-  --ink: #172b4d;
-  --ink-soft: #52647b;
-  --ink-muted: #687a90;
+  --ink: #10231b;
+  --ink-soft: #42584c;
+  --ink-muted: #64766b;
 
-  --forest: #087f8c;
-  --forest-mid: #076b76;
-  --forest-light: #0b8793;
-  --forest-dark: #142d4e;
-  --forest-deep: #10233e;
-  --forest-glow: rgba(26, 77, 46, 0.12);
+  --forest: #0B3D2E;
+  --forest-mid: #14532d;
+  --forest-light: #1d6b4a;
+  --forest-dark: #0B3D2E;
+  --forest-deep: #07271d;
+  --forest-glow: rgba(11, 61, 46, 0.14);
 
-  --gold: #08717c;
-  --gold-light: #62c8d0;
-  --gold-bright: #bcebef;
-  --gold-pale: #e6f5f7;
-  --gold-glow: rgba(176, 125, 42, 0.18);
+  --gold: #C9A227;
+  --gold-light: #d9b94a;
+  --gold-bright: #f0dc9a;
+  --gold-pale: #f7efce;
+  --gold-glow: rgba(201, 162, 39, 0.20);
 
-  --teal: #087f8c;
-  --teal-soft: #e6f5f7;
+  --teal: #14532d;
+  --teal-soft: #e7f0e4;
 
-  --red: #c0392b;
+  --red: #7A1E2B;
   --red-soft: #fdf2f2;
 
   --amber: #b7791f;
   --amber-soft: #fff8e5;
 
-  --parchment: #f4f7fb;
+  --parchment: #F7F3E8;
+  --meo-green: #0B3D2E;
+  --waqar-gold: #C9A227;
+  --ajrak-accent: #7A1E2B;
   --paper: #ffffff;
   --surface: #ffffff;
 

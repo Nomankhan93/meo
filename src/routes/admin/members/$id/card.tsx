@@ -36,7 +36,7 @@ export const Route = createFileRoute('/admin/members/$id/card')({
   component: AdminMemberCardPage,
 })
 
-const JAS_LOGO_PATH = '/jas/logo.jpeg'
+const MEO_LOGO_PATH = '/meo/logo.svg'
 const JAS_FLAG_PATH = '/jas/flag.jpeg'
 const MEMBER_PHOTO_BUCKET = 'member-photos'
 const SIGNED_URL_TTL_SECONDS = 60 * 60
@@ -108,11 +108,11 @@ function AdminMemberCardPage() {
         }
 
         const [logoDataUrl, flagDataUrl] = await Promise.all([
-          imageUrlToDataUrl(JAS_LOGO_PATH),
+          imageUrlToDataUrl(MEO_LOGO_PATH),
           imageUrlToDataUrl(JAS_FLAG_PATH),
         ])
 
-        setLogoUrl(logoDataUrl || JAS_LOGO_PATH)
+        setLogoUrl(logoDataUrl || MEO_LOGO_PATH)
         setFlagUrl(flagDataUrl || JAS_FLAG_PATH)
 
         const data = await fetchMemberForCard(id)
@@ -219,7 +219,7 @@ function AdminMemberCardPage() {
 
     await exportElementAsPng(
       targetRef.current,
-      `${member.member_no}-JWAS-card-${side}.png`,
+      `${member.member_no}-Meo-Ittehad-card-${side}.png`,
       membershipPngOptions,
     )
   }

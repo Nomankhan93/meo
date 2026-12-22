@@ -30,11 +30,11 @@
   min-width: 0;
   background: #fff;
   border: 1px solid #dce4ee;
-  border-block-start: 4px solid #087f8c;
+  border-block-start: 4px solid #14532d;
   border-radius: 1.1rem;
   padding: clamp(1.125rem, 2vw, 1.75rem);
   box-shadow: 0 18px 48px rgba(20,45,78,.06);
-  color: #142d4e;
+  color: #0B3D2E;
   overflow-wrap: break-word;
 }
 .welcome-chairman .chairman-heading { margin-block-end: 1.25rem; }
@@ -82,7 +82,7 @@
 .welcome-chairman .chairman-org { color: #52647b; font-size: .78rem; line-height: 1.55; }
 .welcome-chairman .chairman-content { min-width: 0; }
 .welcome-chairman .chairman-content p { color: #465569; font-size: .9375rem; line-height: 1.7; margin: 0 0 .85rem; }
-.welcome-chairman .chairman-content .chairman-greeting { font-weight: 750; color: #142d4e; }
+.welcome-chairman .chairman-content .chairman-greeting { font-weight: 750; color: #0B3D2E; }
 .welcome-chairman .chairman-content .chairman-motto {
   border-block-start: 1px solid #dce4ee;
   padding-block-start: .85rem;
