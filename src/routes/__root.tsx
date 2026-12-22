@@ -28,13 +28,13 @@ export const Route = createRootRoute({
         content:
           BRAND_METADATA.description,
       },
-      { name: 'theme-color', content: '#142d4e' },
+      { name: 'theme-color', content: '#0B3D2E' },
       { name: 'application-name', content: BRAND.shortName },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-title', content: BRAND.shortName },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
-      { name: 'msapplication-TileColor', content: '#142d4e' },
+      { name: 'msapplication-TileColor', content: '#0B3D2E' },
       { name: 'format-detection', content: 'telephone=no' },
       {
         property: 'og:title',

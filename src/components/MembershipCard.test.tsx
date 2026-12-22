@@ -25,7 +25,8 @@ describe('membership card rendering', () => {
     expect(html).toContain('example.org/verify/JAS-2026-1234')
     expect(html).toContain('JAS-2026-1234')
     expect(html).toContain('Approved member')
-    expect(html).toContain('JATT WELFARE ALLIANCE SINDH')
+    expect(html).toContain('PAKISTAN MEO ITTEHAD')
+    expect(html).not.toContain('JATT WELFARE ALLIANCE SINDH')
     expect(html).not.toContain('JATT ALLIANCE SINDH')
   })
   it.each(['pending', 'rejected'] as const)('never labels a %s member as approved', (status) => {
@@ -54,7 +55,7 @@ describe('membership card rendering', () => {
     expect(front).not.toContain('card-r2-front-art.webp')
     expect(front).toContain(member.full_name)
   })
-  it('retains original JAS Tailwind visual elements with JWAS identity and live status', () => {
+  it('retains original JAS Tailwind visual elements with Meo Ittehad identity and live status', () => {
     const logoUrl = '/jas/logo.webp'
     for (const side of ['front', 'back'] as const) {
       const html = renderToStaticMarkup(<MembershipCard {...props} logoUrl={logoUrl} side={side} />)

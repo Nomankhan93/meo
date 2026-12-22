@@ -12,19 +12,19 @@ import Footer from '../components/Footer'
 
 const read = (file: string) => readFileSync(file, 'utf8')
 
-it('uses exact official names in English, Urdu and Sindhi and preserves the tagline', () => {
-  expect(BRAND.name).toBe('Jatt Welfare Alliance Sindh')
-  expect(BRAND.shortName).toBe('JWAS')
+it('uses exact official names in English, Urdu and Sindhi and the new tagline', () => {
+  expect(BRAND.name).toBe('Pakistan Meo Ittehad')
+  expect(BRAND.shortName).toBe('Meo Ittehad')
   expect(en['brand.name']).toBe(BRAND.name)
-  expect(ur['brand.name']).toBe('جٹ ویلفیئر الائنس سندھ')
-  expect(sd['brand.name']).toBe('جٽ ويلفيئر الائنس سنڌ')
-  expect(BRAND.tagline).toBe('Education · Health · Dignity')
+  expect(ur['brand.name']).toBe('پاکستان میؤ اتحاد')
+  expect(sd['brand.name']).toBe('پاڪستان ميئو اتحاد')
+  expect(BRAND.tagline).toBe('Ittehad · Khidmat · Waqar')
 })
 
 it('renders the footer with organization copyright rather than starter branding', () => {
   const html = renderToStaticMarkup(<I18nProvider><Footer /></I18nProvider>)
   expect(html).toContain(BRAND.name)
-  expect(html).toContain('JWAS')
+  expect(html).toContain('Meo Ittehad')
   expect(html).toContain('©')
   expect(html).not.toContain('Your name here')
   expect(html).not.toContain('TanStack')
@@ -47,27 +47,31 @@ it('brands notification emails and every auth email template without changing te
   expect(JAS_EMAIL_BRAND.organization).toBe(BRAND.name)
   expect(JAS_EMAIL_BRAND.shortName).toBe(BRAND.shortName)
   const mail = renderNotificationEmail({ title: 'Update', message: 'Your membership was approved.' })
-  expect(mail.subject).toContain('[JWAS]')
+  expect(mail.subject).toContain('[Meo Ittehad]')
   expect(mail.htmlContent).toContain(BRAND.name)
   for (const filename of readdirSync('supabase/templates').filter(f => f.endsWith('.html'))) {
     const html = read(`supabase/templates/${filename}`)
     expect(html).toContain(BRAND.name)
-    expect(html).not.toMatch(/Jatt Alliance Sindh|\bJAS\b/)
+    expect(html).not.toMatch(/Jatt Welfare Alliance Sindh|Jatt Alliance Sindh|\bJWAS\b|\bJAS\b/)
   }
   expect(read('supabase/templates/recovery.html')).toContain('{{ .ConfirmationURL }}')
 })
 
 it('updates organization prose without renaming issued IDs, QR formats, storage keys or paths', () => {
-  expect(organizationDisplayText('Jatt Alliance Sindh (JAS), member JAS-2026-10001')).toBe(`${BRAND.name} (JWAS), member JAS-2026-10001`)
+  expect(organizationDisplayText('Jatt Welfare Alliance Sindh (JWAS), member JAS-2026-10001')).toBe(`${BRAND.name} (Meo Ittehad), member JAS-2026-10001`)
+  expect(organizationDisplayText('Jatt Alliance Sindh (JAS), office bearer JAS-OB-2026-ABCDEF12')).toBe(`${BRAND.name} (Meo Ittehad), office bearer JAS-OB-2026-ABCDEF12`)
+  expect(organizationDisplayText('جٹ ویلفیئر الائنس سندھ / جٽ ويلفيئر الائنس سنڌ')).toBe(`${BRAND.localizedName.ur} / ${BRAND.localizedName.sd}`)
   expect(organizationDisplayText('جٹ الائنس سندھ / جٽ الائنس سنڌ')).toBe(`${BRAND.localizedName.ur} / ${BRAND.localizedName.sd}`)
   expect(normalizeVerificationNumber('jas-2026-10001')).toBe('JAS-2026-10001')
   expect(read('src/components/admin/AdminShell.tsx')).toContain("'jas_admin_sidebar_collapsed_v1'")
   expect(read('src/lib/supabase/client.ts')).toContain("'jas-app-auth'")
-  expect(read('src/components/layout/Header.tsx')).toContain('/jas/logo.jpeg')
+  expect(read('src/components/layout/Header.tsx')).toContain('/meo/logo.svg')
+  expect(read('public/meo/logo.svg')).toContain('#0B3D2E')
+  expect(read('public/meo/logo.svg')).toContain('#C9A227')
 })
 
 it('has no obsolete standalone brand in audited presentation sources', () => {
   for (const file of ['src/lib/public-page-i18n.ts', 'src/lib/home-i18n.ts', 'src/routes/index.tsx', 'src/routes/verify/$memberNo.tsx', 'src/lib/admin-dashboard-i18n.ts', 'public/manifest.json', 'public/offline.html']) {
-    expect(read(file), file).not.toMatch(/Jatt Alliance Sindh|JATT ALLIANCE SINDH|\bJAS\b(?![-_])/)
+    expect(read(file), file).not.toMatch(/Jatt Welfare Alliance Sindh|Jatt Alliance Sindh|JATT ALLIANCE SINDH|\bJWAS\b(?![-_])|\bJAS\b(?![-_])/)
   }
 })

@@ -258,7 +258,7 @@ export function formatFinanceFileSize(bytes?: number | null) {
 
 export function buildDonationReceiptText(donation: FinanceDonation) {
   return [
-    `${BRAND.name} (${BRAND.shortName})`,
+    BRAND.name,
     "Donation Receipt",
     "----------------------------------------",
     `Donation ID: ${donation.donation_no || donation.id}`,
@@ -281,7 +281,7 @@ export function buildDonationReceiptText(donation: FinanceDonation) {
 
 export function buildExpenseReceiptText(expense: FinanceExpense) {
   return [
-    `${BRAND.name} (${BRAND.shortName})`,
+    BRAND.name,
     "Expense / Payment Record",
     "----------------------------------------",
     `Receipt No: ${expense.receipt_no || expense.id}`,

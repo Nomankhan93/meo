@@ -1,6 +1,6 @@
-# Jatt Welfare Alliance Sindh (JWAS) Web App
+# Pakistan Meo Ittehad Web App
 
-A member-verified web platform for Jatt Welfare Alliance Sindh. The app combines digital membership registration, admin approval, QR-based member cards, program applications, finance tracking, donations, donor leaderboard, employment support, and member notifications.
+A member-verified web platform for Pakistan Meo Ittehad. The app combines digital membership registration, admin approval, QR-based member cards, program applications, finance tracking, donations, donor leaderboard, employment support, and member notifications.
 
 ## Current modules
 
@@ -295,7 +295,7 @@ If a raw zip containing `.env`, `.env.local`, `SUPABASE_SERVICE_ROLE_KEY`, or a 
 
 ## Phase 8 email system
 
-Branded JWAS authentication templates are stored in `supabase/templates/`. Signup email confirmation is intentionally excluded and local `auth.email.enable_confirmations` remains `false`, so new email/password users can sign in immediately. Password recovery, email-change, invitation, security, and important membership/program notifications remain supported through Supabase Auth and the protected `send-notification-emails` Edge Function with Brevo.
+Branded Meo Ittehad authentication templates are stored in `supabase/templates/`. Signup email confirmation is intentionally excluded and local `auth.email.enable_confirmations` remains `false`, so new email/password users can sign in immediately. Password recovery, email-change, invitation, security, and important membership/program notifications remain supported through Supabase Auth and the protected `send-notification-emails` Edge Function with Brevo.
 
 Validate templates and core QA:
 
@@ -337,4 +337,4 @@ Schedule a trusted one-minute POST request to the function with the `X-Push-Secr
 
 ## Organization identity
 
-User-facing branding is **Jatt Welfare Alliance Sindh (JWAS)**. Legacy `JAS-…` membership/office-bearer IDs, APIs, storage keys and asset paths remain compatible. See [Branding B1 delivery](docs/JWAS-BRANDING-B1-DELIVERY.md) for the preserved original-logo artwork and protected email-subject configuration follow-ups.
+User-facing branding is **Pakistan Meo Ittehad** (short name: Meo Ittehad; tagline: Ittehad · Khidmat · Waqar), formerly Jatt Welfare Alliance Sindh (JWAS) / Jatt Alliance Sindh (JAS). Legacy `JAS-…` membership/office-bearer IDs, APIs, storage keys, domains and asset paths remain compatible until the follow-ups in [Pakistan Meo Ittehad rebrand](docs/PAKISTAN-MEO-ITTEHAD-REBRAND.md) are completed.

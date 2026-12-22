@@ -84,25 +84,25 @@ test('landing and login remain usable without horizontal overflow', async ({ pag
 })
 
 
-test('JWAS public identity, footer, QR and social metadata are consistent', async ({ page, request }) => {
+test('Meo Ittehad public identity, footer, QR and social metadata are consistent', async ({ page, request }) => {
   await page.goto('/')
-  await expect(page.locator('.welcome-brand')).toHaveAccessibleName('Jatt Welfare Alliance Sindh')
-  await expect(page.locator('.welcome-brand strong')).toHaveText('Jatt Welfare Alliance Sindh')
-  await expect(page.locator('.welcome-footer')).toContainText('Jatt Welfare Alliance Sindh')
+  await expect(page.locator('.welcome-brand')).toHaveAccessibleName('Pakistan Meo Ittehad')
+  await expect(page.locator('.welcome-brand strong')).toHaveText('Pakistan Meo Ittehad')
+  await expect(page.locator('.welcome-footer')).toContainText('Pakistan Meo Ittehad')
   await expect(page.locator('.welcome-footer')).toContainText('©')
-  await expect(page.locator('.welcome-tagline')).toHaveText('Education · Health · Dignity')
-  await expect(page).toHaveTitle('Jatt Welfare Alliance Sindh | Member & Programs Portal')
+  await expect(page.locator('.welcome-tagline')).toHaveText('Ittehad · Khidmat · Waqar')
+  await expect(page).toHaveTitle('Pakistan Meo Ittehad | Member & Programs Portal')
   for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]']) {
-    await expect(page.locator(selector)).toHaveAttribute('content', /Jatt Welfare Alliance Sindh/)
+    await expect(page.locator(selector)).toHaveAttribute('content', /Pakistan Meo Ittehad/)
   }
   const manifest = await (await request.get('/manifest.json')).json()
-  expect(manifest.name).toBe('Jatt Welfare Alliance Sindh')
-  expect(manifest.short_name).toBe('JWAS')
+  expect(manifest.name).toBe('Pakistan Meo Ittehad')
+  expect(manifest.short_name).toBe('Meo Ittehad')
   await page.screenshot({ path: '/tmp/jwas-b1-home.png', fullPage: true })
   await page.goto('/verify/INVALID')
-  await expect(page.getByText('Jatt Welfare Alliance Sindh', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Pakistan Meo Ittehad', { exact: true }).first()).toBeVisible()
   await expect(page.locator('body')).toContainText('JAS-YYYY-0001') // existing issued-number contract
   await page.goto('/login')
-  await expect(page.locator('.jas-nav-brand strong')).toHaveText('Jatt Welfare Alliance Sindh')
-  await expect(page.locator('.jas-nav-brand small')).toHaveText('Education · Health · Dignity')
+  await expect(page.locator('.jas-nav-brand strong')).toHaveText('Pakistan Meo Ittehad')
+  await expect(page.locator('.jas-nav-brand small')).toHaveText('Ittehad · Khidmat · Waqar')
 })

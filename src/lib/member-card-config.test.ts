@@ -26,7 +26,7 @@ describe('member card config', () => {
     expect(normalizePublicSiteOrigin(undefined)).toBe(DEFAULT_PUBLIC_SITE_ORIGIN)
   })
 
-  it('uses the official JWAS fallback without renaming historical JAS IDs', () => {
+  it('uses the official Meo Ittehad fallback without renaming historical JAS IDs', () => {
     // Explicit fallback is independent of local VITE_* overrides (which may be localhost).
     expect(buildMemberVerificationUrl('JAS-2026-0301', DEFAULT_PUBLIC_SITE_ORIGIN)).toBe(
       'https://jwas.app/verify/JAS-2026-0301',

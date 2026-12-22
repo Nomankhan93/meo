@@ -238,44 +238,44 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# JAS branded authentication email templates for local development.
+# Pakistan Meo Ittehad branded authentication email templates for local development.
 # Hosted Supabase projects must also copy these subjects and HTML files into
 # Authentication -> Email Templates in the Supabase Dashboard.
 [auth.email.template.invite]
-subject = "You are invited to Jatt Alliance Sindh"
+subject = "You are invited to Pakistan Meo Ittehad"
 content_path = "./supabase/templates/invite.html"
 
 [auth.email.template.recovery]
-subject = "Reset your JAS password"
+subject = "Reset your Meo Ittehad password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.magic_link]
-subject = "Your secure JAS sign-in link"
+subject = "Your secure Meo Ittehad sign-in link"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email.template.email_change]
-subject = "Confirm your new JAS email address"
+subject = "Confirm your new Meo Ittehad email address"
 content_path = "./supabase/templates/email_change.html"
 
 [auth.email.template.reauthentication]
-subject = "{{ .Token }} is your JAS verification code"
+subject = "{{ .Token }} is your Meo Ittehad verification code"
 content_path = "./supabase/templates/reauthentication.html"
 
 # Security notifications are enabled so account owners are alerted when
 # sensitive authentication details change.
 [auth.email.notification.password_changed]
 enabled = true
-subject = "Security notice: your JAS password was changed"
+subject = "Security notice: your Meo Ittehad password was changed"
 content_path = "./templates/password_changed_notification.html"
 
 [auth.email.notification.email_changed]
 enabled = true
-subject = "Security notice: your JAS email was changed"
+subject = "Security notice: your Meo Ittehad email was changed"
 content_path = "./templates/email_changed_notification.html"
 
 [auth.email.notification.phone_changed]
 enabled = true
-subject = "Security notice: your JAS phone number was changed"
+subject = "Security notice: your Meo Ittehad phone number was changed"
 content_path = "./templates/phone_changed_notification.html"
 
 [auth.email.notification.identity_linked]

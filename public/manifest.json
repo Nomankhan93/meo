@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "short_name": "JWAS",
-  "name": "Jatt Welfare Alliance Sindh",
-  "description": "Official JWAS membership portal for registration, digital cards, member updates, donations and support programs.",
+  "short_name": "Meo Ittehad",
+  "name": "Pakistan Meo Ittehad",
+  "description": "Official Meo Ittehad membership portal for registration, digital cards, member updates, donations and support programs.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "theme_color": "#142d4e",
-  "background_color": "#f4f7fb",
+  "theme_color": "#0B3D2E",
+  "background_color": "#F7F3E8",
   "categories": [
     "social",
     "productivity",
@@ -48,7 +48,7 @@
     {
       "name": "Member Dashboard",
       "short_name": "Dashboard",
-      "description": "Open your JWAS member dashboard.",
+      "description": "Open your Meo Ittehad member dashboard.",
       "url": "/dashboard",
       "icons": [
         {
@@ -60,7 +60,7 @@
     {
       "name": "Digital Card",
       "short_name": "Card",
-      "description": "Open the JWAS digital membership card.",
+      "description": "Open the Meo Ittehad digital membership card.",
       "url": "/card",
       "icons": [
         {
@@ -72,7 +72,7 @@
     {
       "name": "Donate",
       "short_name": "Donate",
-      "description": "Submit a JWAS donation record.",
+      "description": "Submit a Meo Ittehad donation record.",
       "url": "/donate",
       "icons": [
         {
@@ -84,7 +84,7 @@
     {
       "name": "Member Updates",
       "short_name": "Updates",
-      "description": "Open JWAS in-app updates and notifications.",
+      "description": "Open Meo Ittehad in-app updates and notifications.",
       "url": "/notifications",
       "icons": [
         {

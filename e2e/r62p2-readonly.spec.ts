@@ -1,5 +1,5 @@
 /**
- * JWAS R6.2-P2-A — guarded, local-only, synthetic browser acceptance.
+ * Meo Ittehad R6.2-P2-A — guarded, local-only, synthetic browser acceptance.
  *
  * IMPORTANT: These tests DO NOT validate the real migrated Supabase users,
  * real admin authorization, real payment recipient or actual bank QR payee.
@@ -76,7 +76,7 @@ test('P2-A1: existing approved member sees their linked dashboard and scoped not
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
 })
 
-test('P2-A2: approved member has a card and JWAS public verification URL without downloading', async ({ page, baseURL }) => {
+test('P2-A2: approved member has a card and Meo Ittehad public verification URL without downloading', async ({ page, baseURL }) => {
   requireLocalOrigin(baseURL)
   await installReadOnlySession(page, { role: 'member', language: 'en' })
 
@@ -178,7 +178,7 @@ test('P2-A4: synthetic Super Admin sees program console without mutating data', 
   await expect(consolePage.getByRole('heading', { name: 'Unable to load applications', exact: true })).toHaveCount(0)
   await expect(page.locator('.admin-sidebar')).toBeVisible()
   await expect(page.locator('.admin-filter-grid')).toBeVisible()
-  await expect(page.locator('.admin-sidebar')).toContainText('JWAS Admin Panel')
+  await expect(page.locator('.admin-sidebar')).toContainText('Meo Ittehad Admin Panel')
 })
 
 test('P2-A4-r1-N1: completed member authorization denies education records', async ({ page, baseURL }) => {
